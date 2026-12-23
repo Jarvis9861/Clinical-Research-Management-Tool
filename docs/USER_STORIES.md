@@ -178,7 +178,7 @@ Acceptance criteria:
 - An invalid status shows an error.
 - Matching participant IDs are listed in order.
 
-## Visits - TBD
+## Visits - Michaela Ihekwoaba
 
 ### V1 - Schedule visits (Sprint 1)
 As a study coordinator, I want to create a participant's visit schedule, so that every visit is planned.
@@ -260,7 +260,7 @@ Acceptance criteria:
 - If no visits are due yet, the result is "Not started".
 - The label is Excellent (90% or more), Good (75% or more), Poor (50% or more) or Non-compliant (below 50%).
 
-## Safety - TBC
+## Safety - Haries Sathyamurthy
 
 ### A1 - Report adverse event (Sprint 1)
 As a research nurse, I want to report an adverse event, so that participant safety is monitored.
