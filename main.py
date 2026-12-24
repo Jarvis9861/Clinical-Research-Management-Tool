@@ -1,0 +1,141 @@
+import sys
+
+from source.data_file import load_data, save_data
+from source.participant_manager import ParticipantManager
+from source.safety_manager import SafetyManager
+from source.study_manager import StudyManager
+from source.visit_manager import VisitManager
+
+DATA_FILE = "clinical_data.json"
+
+
+# passes a prompt to the user and returns the number they enter
+def input_number(message):
+    print(message)
+    try:
+        return int(input())
+    except ValueError:
+        print("Error reading in integer value")
+        return -1
+
+
+# passes a prompt to the user and returns the text they enter
+def input_text(message):
+    print(message)
+    return input().strip()
+
+
+# Modules:
+# Studies menu - Gori Kadejoh
+def studies_menu():
+    print("\n--- Studies ---")
+    print("0. Back\n")
+    user_input = input_number("Please choose an option.")
+    if user_input == 0:
+        main_menu()
+    else:
+        print("Please enter a valid option")
+        studies_menu()
+
+
+# Participants menu - Shiv Odedra
+def participants_menu():
+    print("\n--- Participants ---")
+    print("0. Back\n")
+    user_input = input_number("Please choose an option.")
+    if user_input == 0:
+        main_menu()
+    else:
+        print("Please enter a valid option")
+        participants_menu()
+
+
+# Visits menu - Michaela Ihekwoaba
+def visits_menu():
+    print("\n--- Visits ---")
+    print("0. Back\n")
+    user_input = input_number("Please choose an option.")
+    if user_input == 0:
+        main_menu()
+    else:
+        print("Please enter a valid option")
+        visits_menu()
+
+
+# Safety menu - Haries Sathyamurthy
+def safety_menu():
+    print("\n--- Safety ---")
+    print("0. Back\n")
+    user_input = input_number("Please choose an option.")
+    if user_input == 0:
+        main_menu()
+    else:
+        print("Please enter a valid option")
+        safety_menu()
+
+
+# loads the saved data into the managers when the program starts
+def load():
+    data = load_data(DATA_FILE)
+    if data is not None:
+        study_manager.studies = data["studies"]
+        participant_manager.participants = data["participants"]
+        visit_manager.visits = data["visits"]
+        visit_manager.queries = data["queries"]
+        safety_manager.adverse_events = data["adverse_events"]
+        safety_manager.dispensing = data["dispensing"]
+        safety_manager.action_log = data["action_log"]
+
+
+# saves the data from the managers before the program exits
+def save():
+    data = {
+        "studies": study_manager.studies,
+        "participants": participant_manager.participants,
+        "visits": visit_manager.visits,
+        "queries": visit_manager.queries,
+        "adverse_events": safety_manager.adverse_events,
+        "dispensing": safety_manager.dispensing,
+        "action_log": safety_manager.action_log,
+    }
+    save_data(DATA_FILE, data)
+
+
+# prints the main menu and handles user input for main menu commands
+def main_menu():
+    print("\n1. Studies")
+    print("2. Participants")
+    print("3. Visits")
+    print("4. Safety")
+    print("0. Save and exit\n")
+
+    user_input = input_number("Please choose an option.")
+
+    if user_input == 1:
+        studies_menu()
+    elif user_input == 2:
+        participants_menu()
+    elif user_input == 3:
+        visits_menu()
+    elif user_input == 4:
+        safety_menu()
+    elif user_input == 0:
+        save()
+        sys.exit(0)
+    else:
+        print("Please enter a number from 0 - 4")
+        main_menu()
+
+
+def main():
+    print("Welcome to the Clinical Research Management Tool!\n")
+    load()
+    main_menu()
+
+
+if __name__ == "__main__":
+    study_manager = StudyManager()
+    participant_manager = ParticipantManager(study_manager)
+    visit_manager = VisitManager(participant_manager)
+    safety_manager = SafetyManager(participant_manager)
+    main()

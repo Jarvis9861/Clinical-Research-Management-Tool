@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyCharm
+.idea/
+
+# Coverage and test tool output
+.coverage
+htmlcov/
+pynguin-results/
+pynguin-report/
+
+# Runtime data (created when the program runs)
+clinical_data.json
