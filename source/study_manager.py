@@ -88,7 +88,28 @@ class StudyManager:
 
     # S4: add a treatment arm to a study
     def add_study_arm(self, study_id, arm_name, ratio):
-        pass
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        if study["status"] != "Planning":
+            raise Exception("Arms can only be added in Planning")
+        if "arms" not in study:
+            study["arms"] = []
+        if arm_name == "":
+            raise Exception("Arm name cannot be empty")
+        if len(arm_name) > 30:
+            raise Exception("Arm name must be 30 characters or less")
+        for arm in study["arms"]:
+            if arm["name"].lower() == arm_name.lower():
+                raise Exception("An arm with this name already exists")
+        if ratio < 1 or ratio > 5:
+            raise Exception("Ratio must be between 1 and 5")
+        if len(study["arms"]) >= 4:
+            raise Exception("A study can have at most 4 arms")
+        if "placebo" in arm_name.lower() and ratio != 1:
+            raise Exception("A placebo arm must have a ratio of 1")
+
+        study["arms"].append({"name": arm_name, "ratio": ratio})
 
     # S5: add a site to a study
     def add_site(self, study_id, site_name, capacity):
