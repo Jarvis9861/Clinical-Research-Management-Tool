@@ -31,12 +31,15 @@ def studies_menu():
     print("\n--- Studies ---")
     print("1. Create study")
     print("2. Set eligibility criteria")
+    print("3. Add study arm")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
         create_study_menu()
     elif user_input == 2:
         set_criteria_menu()
+    elif user_input == 3:
+        add_arm_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -76,6 +79,19 @@ def set_criteria_menu():
         study_manager.set_eligibility_criteria(study_id, min_age, max_age,
                                                sex, conditions)
         print("Eligibility criteria saved")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# asks for the arm details and adds the arm to the study
+def add_arm_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    arm_name = input_text("Enter the arm name:")
+    ratio = input_number("Enter the allocation ratio (1-5):")
+    try:
+        study_manager.add_study_arm(study_id, arm_name, ratio)
+        print(f"Arm {arm_name} added")
     except Exception as error:
         print(error)
     studies_menu()
