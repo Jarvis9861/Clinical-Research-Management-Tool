@@ -29,13 +29,32 @@ def input_text(message):
 # Studies menu - Gori Kadejoh
 def studies_menu():
     print("\n--- Studies ---")
+    print("1. Create study")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
-    if user_input == 0:
+    if user_input == 1:
+        create_study_menu()
+    elif user_input == 0:
         main_menu()
     else:
         print("Please enter a valid option")
         studies_menu()
+
+
+# asks for the study details and creates the study
+def create_study_menu():
+    title = input_text("Enter the study title:")
+    phase = input_number("Enter the phase (1-4):")
+    start_date = input_text("Enter the start date (YYYY-MM-DD):")
+    end_date = input_text("Enter the end date (YYYY-MM-DD):")
+    target = input_number("Enter the target number of participants:")
+    try:
+        study_id = study_manager.create_study(title, phase, start_date,
+                                              end_date, target)
+        print(f"Study {study_id} created")
+    except Exception as error:
+        print(error)
+    studies_menu()
 
 
 # Participants menu - Shiv Odedra
