@@ -30,10 +30,13 @@ def input_text(message):
 def studies_menu():
     print("\n--- Studies ---")
     print("1. Create study")
+    print("2. Set eligibility criteria")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
         create_study_menu()
+    elif user_input == 2:
+        set_criteria_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -52,6 +55,27 @@ def create_study_menu():
         study_id = study_manager.create_study(title, phase, start_date,
                                               end_date, target)
         print(f"Study {study_id} created")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# asks for the eligibility criteria and saves them to the study
+def set_criteria_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    min_age = input_number("Enter the minimum age:")
+    max_age = input_number("Enter the maximum age:")
+    sex = input_text("Enter the sex (Any, M or F):")
+    conditions_text = input_text("Enter excluded conditions, separated "
+                                 "by commas (leave blank for none):")
+    conditions = []
+    if conditions_text != "":
+        for condition in conditions_text.split(","):
+            conditions.append(condition.strip())
+    try:
+        study_manager.set_eligibility_criteria(study_id, min_age, max_age,
+                                               sex, conditions)
+        print("Eligibility criteria saved")
     except Exception as error:
         print(error)
     studies_menu()
