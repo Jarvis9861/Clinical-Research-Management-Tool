@@ -60,7 +60,31 @@ class StudyManager:
     # S3: set the eligibility criteria of a study
     def set_eligibility_criteria(self, study_id, min_age, max_age, sex,
                                  excluded_conditions):
-        pass
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        if study["status"] != "Planning":
+            raise Exception("Criteria can only be set in Planning")
+        if min_age < 0 or min_age > 120:
+            raise Exception("Minimum age must be between 0 and 120")
+        if max_age < 0 or max_age > 120:
+            raise Exception("Maximum age must be between 0 and 120")
+        if min_age > max_age:
+            raise Exception("Minimum age cannot be higher than maximum age")
+        if sex not in ["Any", "M", "F"]:
+            raise Exception("Sex must be Any, M or F")
+        if len(excluded_conditions) > 10:
+            raise Exception("Only up to 10 excluded conditions allowed")
+        for condition in excluded_conditions:
+            if condition == "":
+                raise Exception("Excluded conditions cannot be blank")
+
+        study["criteria"] = {
+            "min_age": min_age,
+            "max_age": max_age,
+            "sex": sex,
+            "excluded_conditions": excluded_conditions
+        }
 
     # S4: add a treatment arm to a study
     def add_study_arm(self, study_id, arm_name, ratio):
