@@ -1,5 +1,6 @@
 import sys
 
+from datetime import date
 from source.data_file import load_data, save_data
 from source.participant_manager import ParticipantManager
 from source.safety_manager import SafetyManager
@@ -99,14 +100,26 @@ def add_arm_menu():
 
 # Participants menu - Shiv Odedra
 def participants_menu():
-    print("\n--- Participants ---")
-    print("0. Back\n")
-    user_input = input_number("Please choose an option.")
-    if user_input == 0:
-        main_menu()
-    else:
-        print("Please enter a valid option")
-        participants_menu()
+    while True:
+        print("\n--- Participants ---")
+        print("1. Register participant")
+        print("0. Back\n")
+        choice = input_number("please select an option")
+        if choice ==0:
+            return main_menu()
+        if choice !=1:
+            print("enter a valid option")
+            continue
+        name = input_text("enter participants name: ")
+        birth = input_text("enter the date of birth in format (YYYY-MM-DD): ")
+        sex = input_text(" enter the sex (M or F): ")
+        answer = input_text("enter any conditions seperated by commas(,): ")
+        conditions = answer.split(",") if answer else []
+        try:
+            participant_id = participant_manager.register_participant(name, birth, sex, conditions, date.today().isoformat())
+            print(f"participant {participant_id} registered")
+        except ValueError as error:
+            print(error)
 
 
 # Visits menu - Michaela Ihekwoaba
