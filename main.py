@@ -104,6 +104,7 @@ def participants_menu():
         print("\n--- Participants ---")
         print("1. Register participant")
         print("2. Check Eligibility")
+        print("3. Record Consent")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -114,6 +115,18 @@ def participants_menu():
             result = participant_manager.check_eligibility(
                 participant_id, study_id, date.today().isoformat())
             print(result)
+            continue
+        if choice ==3:
+            participant_id = input_text("enter the id of the participant: ")
+            study_id = input_text("enter the id of the study")
+            version = input_text("enter the signed consent form version: ")
+            consent_date = input_text("enter the signing date (YYYY-MM-DD): ")
+            witness = input_text("enter the witnesses name: ")
+            try:
+                participant_manager.record_consent(participant_id, study_id, version, consent_date, witness, date.today().isoformat())
+                print ("Consent record saved")
+            except ValueError as error:
+                print(error)
             continue
         if choice !=1:
             print("enter a valid option")

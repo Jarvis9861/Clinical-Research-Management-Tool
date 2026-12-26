@@ -1,4 +1,5 @@
 # Participants module - Shiv Odedra (so259)
+from calendar import error
 from operator import add
 
 from datetime import date
@@ -118,8 +119,45 @@ class ParticipantManager:
     # P3: Record a participant's consent for a study.
     def record_consent(self, participant_id, study_id, version,
                        consent_date, witness_name, today):
-        pass
+        participant = self.find_participant(participant_id)
+        if participant is None:
+            raise ValueError("Participant not found")
+        study = self.study_manager.find_study(study_id)
+        if study is None:
+            raise ValueError("Study not found")
+        if participant ["status"] == "Withdrawn":
+            raise ValueError("Participant has withdrawn")
 
+        current_version = study.get("consent_version", "1.0")
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError("Consent form version is required")
+        if version.strip() != current_version:
+            raise ValueError("Consent form version does not match this study")
+
+        try:
+            signed = date.fromisoformat(consent_date)
+            current = date.fromisoformat(today)
+        except (TypeError, ValueError) as error:
+            raise ValueError("Dates musr use YYYY-MM-DD")
+        days_since_signing = (current - signed).days
+        if days_since_signing < 0 or days_since_signing > 30:
+            raise ValueError("Consent form must be within the last 30 days")
+
+        if not isinstance(witness_name, str) or not witness_name.strip():
+            raise ValueError("Witness name is required")
+        witness = "".join(witness_name.split())
+        if witness.casefold() == "".join(participant["name"].split()).casefold():
+            raise ValueError("Participant cannot witness their own consent")
+
+        record = {
+            "study_id": study_id,
+            "version": current_version,
+            "consent_date": consent_date,
+            "witness_name": witness,
+        }
+        history = participant.setdefault("consents", [])
+        if record not in history:
+            history.append(record)
     # P4: Enrol a participant in a study at a site.
     def enrol_participant(self, participant_id, study_id, site_name, today):
         pass
