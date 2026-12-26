@@ -48,6 +48,7 @@ class StudyManager:
             "start_date": start_date,
             "end_date": end_date,
             "target_enrolment": target_enrolment,
+            "consent_version": "1.0",
             "status": "Planning"
         }
         self.studies.append(study)
