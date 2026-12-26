@@ -76,7 +76,44 @@ class ParticipantManager:
 
     # P2: Check if a participant meets a study's eligibility criteria.
     def check_eligibility(self, participant_id, study_id, today):
-        pass
+        participant = self.find_participant(participant_id)
+        if participant is None:
+            return ("Participant not found")
+        study = self.study_manager.find_study(study_id)
+        if study is None:
+            return ("Study not found")
+        if study ["status"] != "Recruiting":
+            return ("Study is not recruiting")
+        criteria = study.get("criteria")
+        if not criteria:
+            return "Eligibility criteria have not been set"
+        if participant ["status"]=="Withdrawn":
+            return "Participant has withdrawn"
+        if participant ["status"]== "Enrolled":
+            return "Participant is already enrolled"
+
+        try:
+            current = date.fromisoformat(today)
+        except (TypeError, ValueError):
+            return "screening date must be a valid date in format (YYYY-MM-DD)"
+        if current.isoformat() !=today:
+            return "screening date must be a valid date in format (YYYY-MM-DD)"
+        birth = date.fromisoformat(participant["date_of_birth"])
+        if birth > current:
+            return "screening date preceeds birth date"
+        age = current.year - birth.year
+        if (current.month, current.day) < (birth.month, birth.day):
+            age -= 1
+        if not criteria["min_age"] <= age <= criteria["max_age"]:
+            return "Age outside the eligible range"
+        if criteria ["sex"] != "Any" and participant ["sex"] != criteria ["sex"]:
+            return "Sex does not match study criteria"
+
+        exclusions = {item.strip().casefold() for item in criteria["excluded_conditions"]}
+        for condition in participant["conditions"]:
+            if condition.strip().casefold() in exclusions:
+                return f"Excluded condition: {condition.strip()}"
+        return "Eligible"
 
     # P3: Record a participant's consent for a study.
     def record_consent(self, participant_id, study_id, version,
