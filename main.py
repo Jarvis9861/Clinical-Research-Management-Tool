@@ -103,10 +103,18 @@ def participants_menu():
     while True:
         print("\n--- Participants ---")
         print("1. Register participant")
+        print("2. Check Eligibility")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
             return main_menu()
+        if choice == 2:
+            participant_id = input_text("enter the id of the participant: ")
+            study_id = input_text("enter the id of the study")
+            result = participant_manager.check_eligibility(
+                participant_id, study_id, date.today().isoformat())
+            print(result)
+            continue
         if choice !=1:
             print("enter a valid option")
             continue
