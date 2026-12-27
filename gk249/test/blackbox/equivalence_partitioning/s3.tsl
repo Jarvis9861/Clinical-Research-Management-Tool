@@ -1,0 +1,26 @@
+# Input Study
+Study:
+  In planning.
+  Not found.[error]
+  Not in planning.[error]
+# Input Minimum age
+Minimum age:
+  0 to maximum age.
+  Below 0.[error]
+  Above maximum age.[error]
+# Input Maximum age
+Maximum age:
+  Up to 120.
+  Above 120.[error]
+# Input Sex
+Sex:
+  Any.
+  M.
+  F.
+  Invalid.[error]
+# Input Conditions
+Conditions:
+  None.
+  Some.
+  More than 10.[error]
+  Blank condition.[error]

@@ -1,0 +1,22 @@
+# Input Title
+Title:
+  Valid.
+  Empty.[error]
+  Too long.[error]
+  Same as existing study.[error]
+# Input Phase
+Phase:
+  1 to 4.
+  Below 1.[error]
+  Above 4.[error]
+# Input Dates
+Dates:
+  Valid.
+  Wrong format.[error]
+  Date does not exist.[error]
+  End not after start.[error]
+# Input Target
+Target:
+  1 to 1000.
+  Below 1.[error]
+  Above 1000.[error]
