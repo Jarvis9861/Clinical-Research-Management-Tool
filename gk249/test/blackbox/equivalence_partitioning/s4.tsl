@@ -1,0 +1,23 @@
+# Input Study
+Study:
+  In planning.
+  Not found.[error]
+  Not in planning.[error]
+# Input Arm name
+Arm name:
+  Normal name.
+  Placebo with ratio 1.[single]
+  Placebo with ratio above 1.[error]
+  Empty.[error]
+  Too long.[error]
+  Same as existing arm.[error]
+# Input Ratio
+Ratio:
+  1.
+  2 to 5.
+  Below 1.[error]
+  Above 5.[error]
+# Input Existing arms
+Existing arms:
+  Fewer than 4.
+  Already 4.[error]
