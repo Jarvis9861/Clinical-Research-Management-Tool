@@ -114,7 +114,30 @@ class StudyManager:
 
     # S5: add a site to a study
     def add_site(self, study_id, site_name, capacity):
-        pass
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        if study["status"] in ["Closed", "Archived"]:
+            raise Exception("Sites cannot be added to a closed study")
+        if "sites" not in study:
+            study["sites"] = []
+        if site_name == "":
+            raise Exception("Site name cannot be empty")
+        for site in study["sites"]:
+            if site["name"].lower() == site_name.lower():
+                raise Exception("A site with this name already exists")
+        if len(study["sites"]) >= 10:
+            raise Exception("A study can have at most 10 sites")
+        if capacity < 1 or capacity > study["target_enrolment"]:
+            raise Exception("Capacity must be between 1 and the target")
+        total = capacity
+        for site in study["sites"]:
+            total = total + site["capacity"]
+        if total > study["target_enrolment"] * 2:
+            raise Exception("Total capacity cannot be more than twice "
+                            "the target")
+
+        study["sites"].append({"name": site_name, "capacity": capacity})
 
     # S6: assign a member of staff to a study with a role
     def assign_staff(self, study_id, staff_name, role):

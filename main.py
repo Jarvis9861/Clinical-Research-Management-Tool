@@ -33,6 +33,7 @@ def studies_menu():
     print("1. Create study")
     print("2. Set eligibility criteria")
     print("3. Add study arm")
+    print("4. Add site")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
@@ -41,6 +42,8 @@ def studies_menu():
         set_criteria_menu()
     elif user_input == 3:
         add_arm_menu()
+    elif user_input == 4:
+        add_site_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -93,6 +96,19 @@ def add_arm_menu():
     try:
         study_manager.add_study_arm(study_id, arm_name, ratio)
         print(f"Arm {arm_name} added")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# asks for the site details and adds the site to the study
+def add_site_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    site_name = input_text("Enter the site name:")
+    capacity = input_number("Enter the site capacity:")
+    try:
+        study_manager.add_site(study_id, site_name, capacity)
+        print(f"Site {site_name} added")
     except Exception as error:
         print(error)
     studies_menu()
