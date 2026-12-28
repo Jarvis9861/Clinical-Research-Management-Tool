@@ -1,0 +1,25 @@
+# Input Study
+Study:
+  Planning.
+  Recruiting.
+  Active.
+  Not found.[error]
+  Closed or archived.[error]
+# Input Site name
+Site name:
+  New name.
+  Empty.[error]
+  Same as existing site.[error]
+# Input Capacity
+Capacity:
+  1 to target.
+  Below 1.[error]
+  Above target.[error]
+# Input Existing sites
+Existing sites:
+  Fewer than 10.
+  Already 10.[error]
+# Input Total capacity
+Total capacity:
+  Up to twice target.
+  Over twice target.[error]
