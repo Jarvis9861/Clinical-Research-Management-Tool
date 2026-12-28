@@ -204,7 +204,40 @@ class ParticipantManager:
 
     # P5: Randomise a participant to one of the study's arms.
     def randomise_participant(self, participant_id):
-        pass
+            participant = self.find_participant(participant_id)
+            if participant is None:
+                raise ValueError("Participant not found")
+            if participant["status"] != "Enrolled":
+                raise ValueError("Participant must be enrolled")
+            if participant.get("arm_name"):
+                raise ValueError("Participant already has an arm allocation")
+
+            study_id = participant.get("study_id")
+            study = self.study_manager.find_study(study_id)
+            if study is None:
+                raise ValueError("Participant's study not found")
+            arms = study.get("arms", [])
+            if not arms:
+                raise ValueError("Study has no treatment arms")
+
+            counts = {arm["name"]: 0 for arm in arms}
+            for person in self.participants:
+                name = person.get("arm_name")
+                if person.get("study_id") == study_id and name in counts:
+                    counts[name] += 1
+
+            next_total = sum(counts.values()) + 1
+            total_ratio = sum(arm["ratio"] for arm in arms)
+            best_score = None
+            for arm in arms:
+                name = arm["name"]
+                score = next_total * arm["ratio"] - counts[name] * total_ratio
+                if best_score is None or score > best_score:
+                    best_score = score
+                    selected_name = name
+
+            participant["arm_name"] = selected_name
+            return selected_name
 
     # P6: Withdraw a participant with a reason.
     def withdraw_participant(self, participant_id, reason, withdrawal_date,

@@ -106,6 +106,7 @@ def participants_menu():
         print("2. Check Eligibility")
         print("3. Record Consent")
         print ("4. Enroll Participant")
+        print ("5. Add Participant to a Study Arm")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -138,6 +139,14 @@ def participants_menu():
                     participant_id, study_id, site_name, date.today().isoformat()
                 )
                 print(f"Participant {participant_id} enrolled in {study_id}")
+            except ValueError as error:
+                print(error)
+            continue
+        if choice == 5:
+            participant_id = input_text("Enter the participant ID:")
+            try:
+                arm_name = participant_manager.randomise_participant(participant_id)
+                print(f"Participant {participant_id} allocated to {arm_name}")
             except ValueError as error:
                 print(error)
             continue
