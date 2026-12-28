@@ -160,7 +160,47 @@ class ParticipantManager:
             history.append(record)
     # P4: Enrol a participant in a study at a site.
     def enrol_participant(self, participant_id, study_id, site_name, today):
-        pass
+        result = self.check_eligibility(participant_id, study_id, today)
+        if result != "Eligible":
+            raise ValueError(result)
+        participant = self.find_participant(participant_id)
+        study = self.study_manager.find_study(study_id)
+        if participant.get("study_id"):
+            raise ValueError("Participant already has an enrolment record")
+        if today < study["start_date"]:
+            raise ValueError("Study has not started")
+
+        version = study.get("consent_version", "1.0")
+        has_consent = any(
+            consent["study_id"] == study_id
+            and consent["version"] == version
+            and consent["consent_date"] <= today
+            for consent in participant.get("consents", [])
+        )
+        if not has_consent:
+            raise ValueError("Current consent for this study is required")
+
+        for site in study.get("sites", []):
+            if site["name"].casefold() == site_name.strip().casefold():
+                break
+        else:
+            raise ValueError("Site does not belong to this study")
+
+        enrolments = [person for person in self.participants
+                      if person.get("study_id") == study_id]
+        if len(enrolments) >= study["target_enrolment"]:
+            raise ValueError("Study recruitment target has been reached")
+        site_count = sum(person["site_name"] == site["name"] for person in enrolments)
+        if site_count >= site["capacity"]:
+            raise ValueError("Site has reached capacity")
+
+        participant.update({
+            "status": "Enrolled",
+            "study_id": study_id,
+            "site_name": site["name"],
+            "enrolment_date": today,
+        })
+        return study_id
 
     # P5: Randomise a participant to one of the study's arms.
     def randomise_participant(self, participant_id):

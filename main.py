@@ -105,6 +105,7 @@ def participants_menu():
         print("1. Register participant")
         print("2. Check Eligibility")
         print("3. Record Consent")
+        print ("4. Enroll Participant")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -125,6 +126,18 @@ def participants_menu():
             try:
                 participant_manager.record_consent(participant_id, study_id, version, consent_date, witness, date.today().isoformat())
                 print ("Consent record saved")
+            except ValueError as error:
+                print(error)
+            continue
+        if choice == 4:
+            participant_id = input_text("Enter the participant ID:")
+            study_id = input_text("Enter the study ID:")
+            site_name = input_text("Enter the recruitment site name:")
+            try:
+                participant_manager.enrol_participant(
+                    participant_id, study_id, site_name, date.today().isoformat()
+                )
+                print(f"Participant {participant_id} enrolled in {study_id}")
             except ValueError as error:
                 print(error)
             continue
