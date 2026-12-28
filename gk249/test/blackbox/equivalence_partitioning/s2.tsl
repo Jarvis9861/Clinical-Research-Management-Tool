@@ -1,0 +1,27 @@
+# Input Study
+Study:
+  Exists.
+  Not found.[error]
+# Input Current status
+Current status:
+  Planning.
+  Recruiting.
+  Active.
+  Closed.
+  Archived.[error]
+# Input New status
+New status:
+  Next stage.
+  Same as current.[error]
+  Skips a stage or goes back.[error]
+  Does not exist.[error]
+# Input Set up
+Set up:
+  Complete.
+  Criteria missing.[error]
+  No arms.[error]
+  No sites.[error]
+# Input Enrolled participants
+Enrolled participants:
+  At least 1.
+  None.[error]

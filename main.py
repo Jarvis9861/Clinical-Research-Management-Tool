@@ -34,6 +34,7 @@ def studies_menu():
     print("2. Set eligibility criteria")
     print("3. Add study arm")
     print("4. Add site")
+    print("5. Change study status")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
@@ -44,6 +45,8 @@ def studies_menu():
         add_arm_menu()
     elif user_input == 4:
         add_site_menu()
+    elif user_input == 5:
+        change_status_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -109,6 +112,26 @@ def add_site_menu():
     try:
         study_manager.add_site(study_id, site_name, capacity)
         print(f"Site {site_name} added")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# asks for the new status and changes the status of the study
+def change_status_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    new_status = input_text("Enter the new status (Planning, Recruiting, "
+                            "Active, Closed or Archived):")
+    enrolled_count = 0
+    for participant in participant_manager.participants:
+        if "study_id" in participant:
+            if participant["study_id"] == study_id:
+                if participant["status"] == "Enrolled":
+                    enrolled_count = enrolled_count + 1
+    try:
+        study_manager.change_study_status(study_id, new_status,
+                                          enrolled_count)
+        print(f"Study {study_id} is now {new_status}")
     except Exception as error:
         print(error)
     studies_menu()

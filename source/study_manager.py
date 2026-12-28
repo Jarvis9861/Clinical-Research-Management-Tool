@@ -55,8 +55,30 @@ class StudyManager:
         return study_id
 
     # S2: change the status of a study
-    def change_study_status(self, study_id, new_status):
-        pass
+    def change_study_status(self, study_id, new_status, enrolled_count):
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        if new_status not in STUDY_STATUSES:
+            raise Exception("That status does not exist")
+        if study["status"] == "Archived":
+            raise Exception("An archived study cannot be changed")
+        if new_status == study["status"]:
+            raise Exception("The study already has this status")
+        current = STUDY_STATUSES.index(study["status"])
+        if STUDY_STATUSES.index(new_status) != current + 1:
+            raise Exception("A study can only move forward one stage")
+        if new_status == "Recruiting":
+            if "criteria" not in study:
+                raise Exception("Eligibility criteria must be set first")
+            if "arms" not in study or len(study["arms"]) == 0:
+                raise Exception("The study needs at least one arm")
+            if "sites" not in study or len(study["sites"]) == 0:
+                raise Exception("The study needs at least one site")
+        if new_status == "Active" and enrolled_count < 1:
+            raise Exception("At least one participant must be enrolled")
+
+        study["status"] = new_status
 
     # S3: set the eligibility criteria of a study
     def set_eligibility_criteria(self, study_id, min_age, max_age, sex,
