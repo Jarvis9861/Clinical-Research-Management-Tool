@@ -184,9 +184,89 @@ class VisitManager:
         return "On time"
 
 
+
     # V3: Record that a visit happened.
     def record_visit(self, visit_id, actual_date, today):
-        pass
+
+        # Check that the visit exists
+        visit = self.find_visit(visit_id)
+
+        if visit is None:
+            raise ValueError("Visit does not exist.")
+
+        # Only scheduled visits can be recorded
+        if visit["status"] != "Scheduled":
+            raise ValueError("Only scheduled visits can be recorded.")
+
+        # Check whether the visit record is locked
+        if visit["locked"]:
+            raise ValueError("Visit record is locked.")
+
+        # Find the participant
+        participant = self.participant_manager.find_participant(
+            visit["participant_id"]
+        )
+
+        if participant is None:
+            raise ValueError("Participant does not exist.")
+
+        # Reject withdrawn participants
+        if participant["status"] == "Withdrawn":
+            raise ValueError("Participant has withdrawn.")
+
+        # Validate the dates
+        try:
+            actual = date.fromisoformat(actual_date)
+            current = date.fromisoformat(today)
+        except (ValueError, TypeError):
+            raise ValueError("Invalid date.")
+
+        if actual.isoformat() != actual_date or current.isoformat() != today:
+            raise ValueError("Use YYYY-MM-DD date format.")
+
+        # Check that the visit is not in the future
+        if actual > current:
+            raise ValueError("Visit date cannot be in the future.")
+
+        # Check the participant's enrolment date
+        enrolment_date = participant.get("enrolment_date")
+
+        if enrolment_date is None:
+            raise ValueError("Participant has no enrolment date.")
+
+        enrolled = date.fromisoformat(enrolment_date)
+
+        if actual < enrolled:
+            raise ValueError("Visit date cannot be before enrolment.")
+
+        # Check that previous visits are no longer scheduled
+        for previous in self.visits:
+
+            if (
+                previous["participant_id"] == visit["participant_id"]
+                and previous["visit_number"] < visit["visit_number"]
+                and previous["status"] == "Scheduled"
+            ):
+                raise ValueError(
+                    "Previous visits must be recorded or marked as missed."
+                )
+
+        # Use V2 to check the visit window
+        window_result = self.check_visit_window(
+            visit_id, actual_date
+        )
+
+        # Flag visits outside the allowed window
+        visit["protocol_deviation"] = window_result in (
+            "Too early", "Too late"
+        )
+
+        # Record the completed visit
+        visit["actual_date"] = actual_date
+        visit["status"] = "Completed"
+
+        return visit
+
 
     # V4: Record the vital signs taken at a visit.
     def record_vitals(self, visit_id, systolic, diastolic, heart_rate,
