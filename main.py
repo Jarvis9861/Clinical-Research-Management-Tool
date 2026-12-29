@@ -35,6 +35,7 @@ def studies_menu():
     print("3. Add study arm")
     print("4. Add site")
     print("5. Change study status")
+    print ("10. Update Consent Form")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
@@ -43,6 +44,15 @@ def studies_menu():
         set_criteria_menu()
     elif user_input == 3:
         add_arm_menu()
+    elif user_input == 10:
+        study_id = input_text("Enter the study ID:")
+        version = input_text("Enter the new consent form version:")
+        try:
+            study_manager.update_consent_form(study_id, version, date.today().isoformat())
+            print("Consent form updated")
+        except ValueError as error:
+            print(error)
+        studies_menu()
     elif user_input == 4:
         add_site_menu()
     elif user_input == 5:
@@ -147,6 +157,7 @@ def participants_menu():
         print ("4. Enroll Participant")
         print ("5. Add Participant to a Study Arm")
         print ("6. Withdraw Participant")
+        print ("7. Re-Consent Participant")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -206,6 +217,18 @@ def participants_menu():
                     adverse_events=safety_manager.adverse_events
                 )
                 print(f"Participant withdrawn. Visits cancelled: {count}")
+            except ValueError as error:
+                print(error)
+            continue
+        if choice == 7:
+            participant_id = input_text("Enter the participant ID:")
+            version = input_text("Enter the current consent form version:")
+            signed = input_text("Enter the signing date (YYYY-MM-DD):")
+            try:
+                timing = participant_manager.reconsent_participant(
+                    participant_id, version, signed, date.today().isoformat()
+                )
+                print(f"Re-consent recorded: {timing}")
             except ValueError as error:
                 print(error)
             continue

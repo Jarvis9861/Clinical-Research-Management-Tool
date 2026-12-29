@@ -54,6 +54,28 @@ class StudyManager:
         self.studies.append(study)
         return study_id
 
+    # addition for p7(adding consent form)
+    def update_consent_form(self, study_id, new_version, today):
+        study = self.find_study(study_id)
+        if study is None:
+            raise ValueError("Study not found")
+        if study["status"] in ("Closed", "Archived"):
+            raise ValueError("Study is closed or archived")
+        if not isinstance(new_version, str) or not new_version.strip():
+            raise ValueError("Version is required")
+        version = new_version.strip()
+        previous = study.get("consent_version", "1.0")
+        retired = study.get("retired_consent_versions", [])
+        if version == previous or version in retired:
+            raise ValueError("Version has already been used")
+        published = datetime.strptime(today, "%Y-%m-%d").date()
+        if published.isoformat() != today:
+            raise ValueError("Date must use YYYY-MM-DD")
+        if study.get("consent_updated_on", today) > today:
+            raise ValueError("Update precedes the previous form update")
+        study.update(consent_version=version, consent_updated_on=today,
+                     retired_consent_versions=[*retired, previous])
+
     # S2: change the status of a study
     def change_study_status(self, study_id, new_status, enrolled_count):
         study = self.find_study(study_id)
