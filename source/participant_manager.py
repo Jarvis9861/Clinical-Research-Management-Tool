@@ -241,8 +241,48 @@ class ParticipantManager:
 
     # P6: Withdraw a participant with a reason.
     def withdraw_participant(self, participant_id, reason, withdrawal_date,
-                             keep_data, today):
-        pass
+                             keep_data, today, *, visits, adverse_events):
+        person = self.find_participant(participant_id)
+        if person is None:
+            raise ValueError("Participant not found")
+        if person["status"] != "Enrolled":
+            raise ValueError("Only enrolled participants can be withdrawn")
+        reasons = ("adverse event", "participant choice", "lost to follow-up",
+                   "investigator decision", "death")
+        if not isinstance(reason, str) or reason.strip().lower() not in reasons:
+            raise ValueError("Unknown withdrawal reason")
+        reason = reason.strip().lower()
+        if not isinstance(keep_data, bool):
+            raise ValueError("Choose whether to keep the participant's data")
+        try:
+            withdrawn = date.fromisoformat(withdrawal_date)
+            current = date.fromisoformat(today)
+            enrolled = date.fromisoformat(person["enrolment_date"])
+        except (TypeError, ValueError) as error:
+            raise ValueError("Dates must be valid YYYY-MM-DD dates") from error
+        if withdrawn.isoformat() != withdrawal_date or current.isoformat() != today:
+            raise ValueError("Dates must use YYYY-MM-DD")
+        if not enrolled <= withdrawn <= current:
+            raise ValueError("Withdrawal must be between enrolment and today")
+        if reason == "adverse event" and not any(
+                event["participant_id"] == participant_id for event in adverse_events
+        ):
+            raise ValueError("No adverse event reported for this participant")
+
+        to_cancel = []
+        for visit in visits:
+            if visit["participant_id"] == participant_id and visit["status"] == "Scheduled":
+                if date.fromisoformat(visit["scheduled_date"]) > withdrawn:
+                    to_cancel.append(visit)
+
+        retain = keep_data or reason == "death"
+        person.update(status="Withdrawn", withdrawal_date=withdrawal_date,
+                      withdrawal_reason=reason, keep_data=retain)
+        if not retain:
+            person["name"] = "Anonymised"
+        for visit in to_cancel:
+            visit["status"] = "Cancelled"
+        return len(to_cancel)
 
     # P7: Re-consent a participant to a new consent version.
     def reconsent_participant(self, participant_id, new_version,
