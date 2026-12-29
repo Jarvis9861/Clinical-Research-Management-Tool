@@ -1,0 +1,17 @@
+# Input Phase
+Phase:
+  No filter.
+  1 to 4.
+  Below 1.[error]
+  Above 4.[error]
+# Input Status
+Status:
+  No filter.
+  Valid status.
+  Not a valid status.[error]
+# Input Keyword
+Keyword:
+  No filter.
+  Matches a title.
+  Empty.[error]
+  Over 50 characters.[error]

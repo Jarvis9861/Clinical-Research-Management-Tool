@@ -206,7 +206,29 @@ class StudyManager:
 
     # S8: search studies by phase, status or keyword
     def search_studies(self, phase, status, keyword):
-        pass
+        if phase is not None and (phase < 1 or phase > 4):
+            raise Exception("Phase must be 1, 2, 3 or 4")
+        if status is not None and status not in STUDY_STATUSES:
+            raise Exception("That status does not exist")
+        if keyword is not None:
+            if keyword == "":
+                raise Exception("Keyword cannot be empty")
+            if len(keyword) > 50:
+                raise Exception("Keyword must be 50 characters or less")
+
+        # studies are stored in the order they were made, which is the
+        # same as the order of their ids
+        results = []
+        for study in self.studies:
+            if phase is not None and study["phase"] != phase:
+                continue
+            if status is not None and study["status"] != status:
+                continue
+            if keyword is not None:
+                if keyword.lower() not in study["title"].lower():
+                    continue
+            results.append(study)
+        return results
 
     # S9: return a summary report of a study
     def study_summary_report(self, study_id, today):
