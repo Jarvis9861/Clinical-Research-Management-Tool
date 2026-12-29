@@ -129,9 +129,60 @@ class VisitManager:
         return new_visits
 
 
+
     # V2: Check if a date is inside a visit's window.
     def check_visit_window(self, visit_id, actual_date):
-        pass
+
+        # Check that the visit exists
+        visit = self.find_visit(visit_id)
+
+        if visit is None:
+            raise ValueError("Visit does not exist.")
+
+        # Only scheduled visits can be checked
+        if visit["status"] != "Scheduled":
+            raise ValueError(
+                "Only scheduled visits can be checked."
+            )
+
+        # Validate the actual visit date
+        try:
+            actual = date.fromisoformat(actual_date)
+        except (ValueError, TypeError):
+            raise ValueError("Invalid actual date.")
+
+        if actual.isoformat() != actual_date:
+            raise ValueError("Use YYYY-MM-DD date format.")
+
+        # Retrieve the scheduled date and allowed window
+        scheduled = date.fromisoformat(
+            visit["scheduled_date"]
+        )
+
+        window_start = date.fromisoformat(
+            visit["window_start"]
+        )
+
+        window_end = date.fromisoformat(
+            visit["window_end"]
+        )
+
+        # Check whether the visit is outside the window
+        if actual < window_start:
+            return "Too early"
+
+        if actual > window_end:
+            return "Too late"
+
+        # Check whether the visit is within the window
+        if actual < scheduled:
+            return "Early"
+
+        if actual > scheduled:
+            return "Late"
+
+        return "On time"
+
 
     # V3: Record that a visit happened.
     def record_visit(self, visit_id, actual_date, today):
