@@ -36,6 +36,8 @@ def studies_menu():
     print("4. Add site")
     print("5. Change study status")
     print ("10. Update Consent Form")
+    print("6. Assign staff")
+    print("7. Search studies")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
@@ -57,6 +59,10 @@ def studies_menu():
         add_site_menu()
     elif user_input == 5:
         change_status_menu()
+    elif user_input == 6:
+        assign_staff_menu()
+    elif user_input == 7:
+        search_studies_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -142,6 +148,47 @@ def change_status_menu():
         study_manager.change_study_status(study_id, new_status,
                                           enrolled_count)
         print(f"Study {study_id} is now {new_status}")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# asks for the staff details and assigns them to the study
+def assign_staff_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    staff_name = input_text("Enter the staff member's name:")
+    role = input_text("Enter the role (PI, Coordinator, Nurse or "
+                      "Pharmacist):")
+    try:
+        study_manager.assign_staff(study_id, staff_name, role)
+        print(f"{staff_name} added as {role}")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# asks for the filters and prints the studies that match
+def search_studies_menu():
+    phase_text = input_text("Enter a phase (1-4), or leave blank for any:")
+    status = input_text("Enter a status, or leave blank for any:")
+    keyword = input_text("Enter a keyword, or leave blank for any:")
+    phase = None
+    if phase_text != "":
+        try:
+            phase = int(phase_text)
+        except ValueError:
+            phase = -1
+    if status == "":
+        status = None
+    if keyword == "":
+        keyword = None
+    try:
+        results = study_manager.search_studies(phase, status, keyword)
+        if len(results) == 0:
+            print("No studies found")
+        for study in results:
+            print(f"{study['study_id']} - {study['title']} "
+                  f"(phase {study['phase']}, {study['status']})")
     except Exception as error:
         print(error)
     studies_menu()
