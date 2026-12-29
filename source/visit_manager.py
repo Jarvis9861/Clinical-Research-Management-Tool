@@ -268,10 +268,62 @@ class VisitManager:
         return visit
 
 
+
     # V4: Record the vital signs taken at a visit.
     def record_vitals(self, visit_id, systolic, diastolic, heart_rate,
                       temperature, weight):
-        pass
+
+        visit = self.find_visit(visit_id)
+
+        if visit is None:
+            raise ValueError("Visit does not exist.")
+
+        if visit["status"] != "Completed":
+            raise ValueError("Visit must be completed.")
+
+        if visit["locked"]:
+            raise ValueError("Visit record is locked.")
+
+        # Define acceptable ranges
+        ranges = [
+            ("Systolic", systolic, 50, 250),
+            ("Diastolic", diastolic, 30, 150),
+            ("Heart rate", heart_rate, 30, 220),
+            ("Temperature", temperature, 34, 42),
+            ("Weight", weight, 20, 300)
+        ]
+
+        # Validate all five values
+        for name, value, minimum, maximum in ranges:
+
+            if type(value) not in (int, float):
+                raise ValueError(f"{name} must be a number.")
+
+            if not minimum <= value <= maximum:
+                raise ValueError(
+                    f"{name} must be between "
+                    f"{minimum} and {maximum}."
+                )
+
+        # Validate blood pressure
+        if systolic <= diastolic:
+            raise ValueError(
+                "Systolic must be higher than diastolic."
+            )
+
+        # Save only when all values are valid
+        visit["vitals"] = {
+            "systolic": systolic,
+            "diastolic": diastolic,
+            "heart_rate": heart_rate,
+            "temperature": temperature,
+            "weight": weight
+        }
+
+        visit["triage"] = None
+
+        return visit["vitals"]
+
 
     # V5: Triage the vital signs of a visit.
     def triage_vitals(self, visit_id):
