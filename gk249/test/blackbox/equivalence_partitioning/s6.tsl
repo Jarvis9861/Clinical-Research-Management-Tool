@@ -1,0 +1,24 @@
+# Input Study
+Study:
+  Planning, recruiting or active.
+  Not found.[error]
+  Closed or archived.[error]
+# Input Staff name
+Staff name:
+  New person.
+  Empty.[error]
+  Already has a role.[error]
+# Input Role
+Role:
+  PI.
+  Coordinator.
+  Nurse.
+  Pharmacist with a PI.
+  Pharmacist without a PI.[error]
+  Not a valid role.[error]
+# Input Role limit
+Role limit:
+  Under the limit.
+  Second PI.[error]
+  Third coordinator.[error]
+  Sixth nurse.[error]
