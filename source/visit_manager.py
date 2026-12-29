@@ -1,5 +1,7 @@
 # Visits module - Michaela Ihekwoaba (mi243)
 
+from datetime import date, timedelta
+
 VISIT_STATUSES = ["Scheduled", "Completed", "Missed"]
 
 
@@ -24,10 +26,108 @@ class VisitManager:
         return None
 
     # The User Stories:
+
     # V1: Create a participant's visit schedule.
     def schedule_visits(self, participant_id, schedule_days, start_date,
                         window_days):
-        pass
+
+        # Check that the participant exists
+        participant = self.participant_manager.find_participant(
+            participant_id
+        )
+
+        if participant is None:
+            raise ValueError("Participant does not exist.")
+
+        # Only enrolled participants can have visits
+        if participant["status"] != "Enrolled":
+            raise ValueError("Participant must be enrolled.")
+
+        # Prevent duplicate schedules
+        for visit in self.visits:
+            if visit["participant_id"] == participant_id:
+                raise ValueError("Participant already has a schedule.")
+
+        # Validate the number of visits
+        if not isinstance(schedule_days, list):
+            raise ValueError("Schedule days must be a list.")
+
+        if len(schedule_days) < 1 or len(schedule_days) > 12:
+            raise ValueError("Schedule must contain 1 to 12 visits.")
+
+        # Validate individual visit days
+        for day in schedule_days:
+            if type(day) is not int:
+                raise ValueError("Visit days must be whole numbers.")
+
+            if day < 0:
+                raise ValueError("Visit days cannot be negative.")
+
+        # Check that visit days are strictly increasing
+        for i in range(1, len(schedule_days)):
+            if schedule_days[i] <= schedule_days[i - 1]:
+                raise ValueError(
+                    "Visit days must be in increasing order."
+                )
+
+        # Validate the visit window
+        if type(window_days) is not int:
+            raise ValueError("Window days must be a whole number.")
+
+        if window_days < 0 or window_days > 14:
+            raise ValueError("Window days must be between 0 and 14.")
+
+        # Validate the start date
+        try:
+            start = date.fromisoformat(start_date)
+        except (ValueError, TypeError):
+            raise ValueError("Invalid start date.")
+
+        if start.isoformat() != start_date:
+            raise ValueError("Use YYYY-MM-DD date format.")
+
+        # Generate unique visit IDs
+        next_id = max(
+            (int(v["visit_id"][1:]) for v in self.visits),
+            default=0
+        ) + 1
+
+        new_visits = []
+
+        # Create each scheduled visit
+        for index, day in enumerate(schedule_days, start=1):
+
+            try:
+                scheduled_date = start + timedelta(days=day)
+                window_start = scheduled_date - timedelta(days=window_days)
+                window_end = scheduled_date + timedelta(days=window_days)
+            except OverflowError:
+                raise ValueError("Visit date is outside the supported range.")
+
+            visit = {
+                "visit_id": f"V{next_id:03d}",
+                "participant_id": participant_id,
+                "visit_number": index,
+                "scheduled_date": scheduled_date.isoformat(),
+                "window_days": window_days,
+                "window_start": window_start.isoformat(),
+                "window_end": window_end.isoformat(),
+                "actual_date": None,
+                "status": "Scheduled",
+                "locked": False,
+                "protocol_deviation": False,
+                "vitals": None,
+                "triage": None
+            }
+
+            new_visits.append(visit)
+            next_id += 1
+
+        # Save the schedule in the visit manager
+        self.visits.extend(new_visits)
+
+        return new_visits
+
 
     # V2: Check if a date is inside a visit's window.
     def check_visit_window(self, visit_id, actual_date):
