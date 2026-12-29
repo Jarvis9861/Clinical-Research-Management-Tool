@@ -31,21 +31,20 @@ This module handles the set-up and lifecycle of a study. Users can create a stud
 #### Participant Management – Shiv Odedra
 This module handles everything about the people taking part in a study. Users can register participants, check them against a study's eligibility criteria, record their consent, enrol them at a site, allocate them to a treatment arm, and withdraw them if needed.
 
-#### Visit Management – TBD
+#### Visit Management – Michaela Ihekwoaba
 This module handles the scheduled visits that participants attend during a study. Users can create a visit schedule, record when visits happen and whether they were on time, enter vital signs with range checks, raise and resolve data queries, and track each participant's attendance.
 
-#### Safety Management – TBD
+#### Safety Management – Haries Sathyamurthy
 This module handles participant safety throughout a study. Users can report adverse events, work out how quickly each event must be reported, assess whether the study drug caused it, record drug dispensing, apply dose changes, and check whether the study should be stopped.
 
 ## Sprint Plan
 
-The project follows the Scrum framework with two one-week sprints.
+The project follows the Scrum framework with two sprints.
 
 | Sprint | Dates |
 |---|---|
-| Sprint 1 | 19 December – 25 December 2026 |
-| Sprint 2 | 26 December 2026 – 1 January 2027 |
-| Report and video | 2 January – 4 January 2027 |
+| Sprint 1 | 19 December – 28 December 2026 |
+| Sprint 2 | 29 December 2026 – 4 January 2027 |
 
 ## Development Process
 
@@ -53,6 +52,7 @@ The project follows the Scrum framework with two one-week sprints.
 - Each user story is developed on its own branch, linked to its issue.
 - Changes are merged into `main` through reviewed pull requests.
 - Story points are estimated using Planning Poker.
+- Tests are in each member's package: studentid/test/blackbox/technique and studentid/test/whitebox/technique.
 
 ## Setup and Usage
 
