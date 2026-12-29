@@ -163,7 +163,42 @@ class StudyManager:
 
     # S6: assign a member of staff to a study with a role
     def assign_staff(self, study_id, staff_name, role):
-        pass
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        if study["status"] in ["Closed", "Archived"]:
+            raise Exception("Staff cannot be added to a closed study")
+        if role not in STAFF_ROLES:
+            raise Exception("Role must be PI, Coordinator, Nurse or "
+                            "Pharmacist")
+        if staff_name == "":
+            raise Exception("Staff name cannot be empty")
+        if "staff" not in study:
+            study["staff"] = []
+
+        pi_count = 0
+        coordinator_count = 0
+        nurse_count = 0
+        for member in study["staff"]:
+            if member["name"].lower() == staff_name.lower():
+                raise Exception("This person already has a role")
+            if member["role"] == "PI":
+                pi_count = pi_count + 1
+            elif member["role"] == "Coordinator":
+                coordinator_count = coordinator_count + 1
+            elif member["role"] == "Nurse":
+                nurse_count = nurse_count + 1
+
+        if role == "PI" and pi_count >= 1:
+            raise Exception("The study already has a PI")
+        if role == "Coordinator" and coordinator_count >= 2:
+            raise Exception("The study already has 2 coordinators")
+        if role == "Nurse" and nurse_count >= 5:
+            raise Exception("The study already has 5 nurses")
+        if role == "Pharmacist" and pi_count == 0:
+            raise Exception("A PI must be added before a pharmacist")
+
+        study["staff"].append({"name": staff_name, "role": role})
 
     # S7: close a study
     def close_study(self, study_id, today):
