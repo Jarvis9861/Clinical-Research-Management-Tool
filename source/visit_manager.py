@@ -325,9 +325,72 @@ class VisitManager:
         return visit["vitals"]
 
 
+
     # V5: Triage the vital signs of a visit.
     def triage_vitals(self, visit_id):
-        pass
+
+        # Check that the visit exists
+        visit = self.find_visit(visit_id)
+
+        if visit is None:
+            raise ValueError("Visit does not exist.")
+
+        # Check that vitals have been recorded
+        vitals = visit["vitals"]
+
+        if vitals is None:
+            raise ValueError("Vital signs have not been recorded.")
+
+        # Check that all five vitals are present
+        required_fields = [
+            "systolic",
+            "diastolic",
+            "heart_rate",
+            "temperature",
+            "weight"
+        ]
+
+        for field in required_fields:
+            if field not in vitals or vitals[field] is None:
+                raise ValueError("All five vital signs must be present.")
+
+        systolic = vitals["systolic"]
+        diastolic = vitals["diastolic"]
+        heart_rate = vitals["heart_rate"]
+        temperature = vitals["temperature"]
+
+        # Critical alert
+        if (
+            systolic >= 180
+            or diastolic >= 120
+            or systolic <= 80
+            or temperature >= 39.5
+            or heart_rate >= 140
+        ):
+            level = "Critical"
+
+        # High alert
+        elif (
+            systolic >= 140
+            or diastolic >= 90
+            or temperature >= 38
+            or heart_rate > 100
+        ):
+            level = "High"
+
+        # Moderate alert
+        elif heart_rate < 50 or systolic <= 90:
+            level = "Moderate"
+
+        # Normal alert
+        else:
+            level = "Normal"
+
+        # Store the alert level
+        visit["triage"] = level
+
+        return level
+
 
     # V6: Mark a participant's overdue visits as missed.
     def mark_missed_visits(self, participant_id, today):
