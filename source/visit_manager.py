@@ -1,6 +1,6 @@
 # Visits module - Michaela Ihekwoaba (mi243)
 
-VISIT_STATUSES = ["Scheduled", "Completed", "Missed"]
+VISIT_STATUSES = ["Scheduled", "Completed", "Missed", "Cancelled"]
 
 
 class VisitManager:

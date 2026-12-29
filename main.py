@@ -146,6 +146,7 @@ def participants_menu():
         print("3. Record Consent")
         print ("4. Enroll Participant")
         print ("5. Add Participant to a Study Arm")
+        print ("6. Withdraw Participant")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -186,6 +187,25 @@ def participants_menu():
             try:
                 arm_name = participant_manager.randomise_participant(participant_id)
                 print(f"Participant {participant_id} allocated to {arm_name}")
+            except ValueError as error:
+                print(error)
+            continue
+        if choice == 6:
+            participant_id = input_text("Enter the participant ID:")
+            reason = input_text("Reason (adverse event, participant choice, lost to "
+                                "follow-up, investigator decision or death):")
+            withdrawn = input_text("Withdrawal date (YYYY-MM-DD):")
+            answer = input_text("Keep participant data? (yes/no):").lower()
+            if answer not in ("yes", "no"):
+                print("Enter yes or no")
+                continue
+            try:
+                count = participant_manager.withdraw_participant(
+                    participant_id, reason, withdrawn, answer == "yes",
+                    date.today().isoformat(), visits=visit_manager.visits,
+                    adverse_events=safety_manager.adverse_events
+                )
+                print(f"Participant withdrawn. Visits cancelled: {count}")
             except ValueError as error:
                 print(error)
             continue
