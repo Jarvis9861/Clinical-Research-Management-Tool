@@ -287,7 +287,44 @@ class ParticipantManager:
     # P7: Re-consent a participant to a new consent version.
     def reconsent_participant(self, participant_id, new_version,
                               consent_date, today):
-        pass
+        person = self.find_participant(participant_id)
+        if person is None:
+            raise ValueError("Participant not found")
+        if person["status"] != "Enrolled":
+            raise ValueError("Only enrolled participants can re-consent")
+        study = self.study_manager.find_study(person.get("study_id"))
+        if study is None:
+            raise ValueError("Enrolled study not found")
+        version = study.get("consent_version", "1.0")
+        if new_version != version:
+            raise ValueError("Use the current study form version")
+        updated_on = study.get("consent_updated_on")
+        if not updated_on:
+            raise ValueError("No form update recorded")
+        signings = [entry for entry in person.get("consents", [])
+                    if entry["study_id"] == study["study_id"]]
+        if any(entry["version"] == version for entry in signings):
+            raise ValueError("Participant already signed the current version")
+        retired = study.get("retired_consent_versions", [])
+        if not any(entry["version"] in retired for entry in signings):
+            raise ValueError("No consent to an earlier form for this study")
+
+        try:
+            signed = date.fromisoformat(consent_date)
+            current = date.fromisoformat(today)
+            updated = date.fromisoformat(updated_on)
+        except (TypeError, ValueError) as error:
+            raise ValueError("Invalid re-consent date") from error
+        if signed.isoformat() != consent_date or current.isoformat() != today:
+            raise ValueError("Dates must use YYYY-MM-DD")
+        if not updated <= signed <= current:
+            raise ValueError("Signing must be between the form update and today")
+        timing = "Late" if (signed - updated).days > 14 else "On time"
+        person["consents"].append({
+            "study_id": study["study_id"], "version": version,
+            "consent_date": consent_date, "timeliness": timing,
+        })
+        return timing
 
     # P8: Generate a code for a participant.
     def generate_participant_code(self, participant_id, today):
