@@ -39,6 +39,7 @@ def studies_menu():
     print("6. Assign staff")
     print("7. Search studies")
     print("8. Close study")
+    print("9. Study summary report")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
@@ -66,6 +67,8 @@ def studies_menu():
         search_studies_menu()
     elif user_input == 8:
         close_study_menu()
+    elif user_input == 9:
+        summary_report_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -237,6 +240,51 @@ def close_study_menu():
                                   enrolled_count, scheduled_visits,
                                   open_events, open_queries)
         print(f"Study {study_id} is now closed")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# counts up the participants and events for the study and prints the
+# summary
+def summary_report_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    today = input_text("Enter today's date (YYYY-MM-DD):")
+    enrolled = 0
+    withdrawn = 0
+    completed = 0
+    participant_ids = []
+    for participant in participant_manager.participants:
+        if "study_id" in participant:
+            if participant["study_id"] == study_id:
+                participant_ids.append(participant["participant_id"])
+                if participant["status"] == "Enrolled":
+                    enrolled = enrolled + 1
+                elif participant["status"] == "Withdrawn":
+                    withdrawn = withdrawn + 1
+                elif participant["status"] == "Completed":
+                    completed = completed + 1
+
+    adverse_events = 0
+    serious_events = 0
+    for event in safety_manager.adverse_events:
+        if event["participant_id"] in participant_ids:
+            adverse_events = adverse_events + 1
+            if event["serious"]:
+                serious_events = serious_events + 1
+
+    try:
+        report = study_manager.study_summary_report(
+            study_id, today, enrolled, withdrawn, completed,
+            adverse_events, serious_events)
+        print(f"\n--- {report['title']} ({report['status']}) ---")
+        print(f"Enrolled: {report['enrolled']}")
+        print(f"Withdrawn: {report['withdrawn']}")
+        print(f"Completed: {report['completed']}")
+        print(f"Adverse events: {report['adverse_events']} "
+              f"({report['serious_events']} serious)")
+        print(f"Recruitment: {report['recruitment_percent']}% - "
+              f"{report['recruitment_label']}")
     except Exception as error:
         print(error)
     studies_menu()
