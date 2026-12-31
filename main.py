@@ -205,6 +205,7 @@ def participants_menu():
         print ("5. Add Participant to a Study Arm")
         print ("6. Withdraw Participant")
         print ("7. Re-Consent Participant")
+        print ("8. Generate Participant Code")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -276,6 +277,16 @@ def participants_menu():
                     participant_id, version, signed, date.today().isoformat()
                 )
                 print(f"Re-consent recorded: {timing}")
+            except ValueError as error:
+                print(error)
+            continue
+        if choice == 8:
+            participant_id = input_text("Enter the participant ID:")
+            try:
+                code = participant_manager.generate_participant_code(
+                    participant_id, date.today().isoformat()
+                )
+                print(f"Participant code: {code}")
             except ValueError as error:
                 print(error)
             continue

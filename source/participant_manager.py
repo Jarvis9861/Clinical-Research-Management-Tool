@@ -328,7 +328,45 @@ class ParticipantManager:
 
     # P8: Generate a code for a participant.
     def generate_participant_code(self, participant_id, today):
-        pass
+        person = self.find_participant(participant_id)
+        if person is None:
+            raise ValueError("Participant not found")
+        if person["status"] != "Enrolled":
+            raise ValueError("Only enrolled participants can be given a code")
+        site = person.get("site_name")
+        if not isinstance(site, str) or not site.strip():
+            raise ValueError("Participant must have a site")
+        study_id = person.get("study_id")
+        if not study_id:
+            raise ValueError("Participant must have a study ID")
+        if person.get("participant_code"):
+            return person["participant_code"]
+
+        prefix = "".join(letter for letter in site if letter.isalpha())[:3].upper()
+        if len(prefix) != 3:
+            raise ValueError("Site name must supply a three-letter prefix")
+
+        try:
+            issued = date.fromisoformat(today)
+            birth = date.fromisoformat(person["date_of_birth"])
+        except (TypeError, ValueError) as error:
+            raise ValueError("Dates must be valid YYYY-MM-DD dates") from error
+        if issued.isoformat() != today or issued < birth:
+            raise ValueError("Invalid date for issuing a participant code")
+        age = issued.year - birth.year
+        if (issued.month, issued.day) < (birth.month, birth.day):
+            age -= 1
+
+        for upper_age, band in ((17, "A"), (30, "B"), (45, "C"),
+                                (60, "D"), (75, "E")):
+            if age <= upper_age:
+                break
+        else:
+            band = "F"
+
+        code = f"{study_id}-{prefix}-{participant_id}-{band}"
+        person["participant_code"] = code
+        return code
 
     # P9: Search participants by study, status or age.
     def search_participants(self, study_id, status, min_age, max_age,
