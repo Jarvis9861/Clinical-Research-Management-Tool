@@ -1,0 +1,24 @@
+# Input Study
+Study:
+  Exists.
+  Not found.[error]
+# Input Current status
+Current status:
+  Active.
+  Not active.[error]
+# Input Participants
+Participants:
+  At least 1.
+  None.[error]
+# Input Closing date
+Closing date:
+  On or after start date.
+  Before start date.[error]
+  Wrong format.[error]
+# Input Open items
+Open items:
+  Nothing open.
+  Participant still enrolled.[error]
+  Visit still scheduled.[error]
+  Adverse event open.[error]
+  Data query open.[error]

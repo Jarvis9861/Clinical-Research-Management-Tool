@@ -222,9 +222,37 @@ class StudyManager:
 
         study["staff"].append({"name": staff_name, "role": role})
 
-    # S7: close a study
-    def close_study(self, study_id, today):
-        pass
+    # S7: closes the study, but only if nothing is still going on in it
+    def close_study(self, study_id, today, participant_count, enrolled_count,
+                    scheduled_visits, open_events, open_queries):
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        if study["status"] != "Active":
+            raise Exception("Only an active study can be closed")
+        if participant_count < 1:
+            raise Exception("A study with no participants cannot be closed")
+        try:
+            close_date = datetime.strptime(today, "%Y-%m-%d")
+        except ValueError:
+            raise Exception("Date must be in the format YYYY-MM-DD")
+        start = datetime.strptime(study["start_date"], "%Y-%m-%d")
+        if close_date < start:
+            raise Exception("Closing date cannot be before the start date")
+
+        # cant close if anything is still going on (people, visits, events
+        # or queries)
+        if enrolled_count > 0:
+            raise Exception("There are still participants enrolled")
+        if scheduled_visits > 0:
+            raise Exception("There are still visits scheduled")
+        if open_events > 0:
+            raise Exception("There are still open adverse events")
+        if open_queries > 0:
+            raise Exception("There are still open data queries")
+
+        study["status"] = "Closed"
+        study["closed_date"] = today
 
     # S8: search studies by phase, status or keyword
     def search_studies(self, phase, status, keyword):

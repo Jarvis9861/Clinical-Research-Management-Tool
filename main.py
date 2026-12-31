@@ -38,6 +38,7 @@ def studies_menu():
     print ("10. Update Consent Form")
     print("6. Assign staff")
     print("7. Search studies")
+    print("8. Close study")
     print("0. Back\n")
     user_input = input_number("Please choose an option.")
     if user_input == 1:
@@ -63,6 +64,8 @@ def studies_menu():
         assign_staff_menu()
     elif user_input == 7:
         search_studies_menu()
+    elif user_input == 8:
+        close_study_menu()
     elif user_input == 0:
         main_menu()
     else:
@@ -189,6 +192,51 @@ def search_studies_menu():
         for study in results:
             print(f"{study['study_id']} - {study['title']} "
                   f"(phase {study['phase']}, {study['status']})")
+    except Exception as error:
+        print(error)
+    studies_menu()
+
+
+# counts up whats still going on in the study, then tries to close it
+def close_study_menu():
+    study_id = input_text("Enter the study ID (e.g. S001):")
+    today = input_text("Enter the closing date (YYYY-MM-DD):")
+    participant_count = 0
+    enrolled_count = 0
+    participant_ids = []
+    for participant in participant_manager.participants:
+        if "study_id" in participant:
+            if participant["study_id"] == study_id:
+                participant_count = participant_count + 1
+                participant_ids.append(participant["participant_id"])
+                if participant["status"] == "Enrolled":
+                    enrolled_count = enrolled_count + 1
+
+    scheduled_visits = 0
+    visit_ids = []
+    for visit in visit_manager.visits:
+        if visit["participant_id"] in participant_ids:
+            visit_ids.append(visit["visit_id"])
+            if visit["status"] == "Scheduled":
+                scheduled_visits = scheduled_visits + 1
+
+    open_events = 0
+    for event in safety_manager.adverse_events:
+        if event["participant_id"] in participant_ids:
+            if event["status"] == "Open":
+                open_events = open_events + 1
+
+    open_queries = 0
+    for query in visit_manager.queries:
+        if query["visit_id"] in visit_ids:
+            if query["status"] == "Open":
+                open_queries = open_queries + 1
+
+    try:
+        study_manager.close_study(study_id, today, participant_count,
+                                  enrolled_count, scheduled_visits,
+                                  open_events, open_queries)
+        print(f"Study {study_id} is now closed")
     except Exception as error:
         print(error)
     studies_menu()
