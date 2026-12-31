@@ -1,0 +1,23 @@
+# Input Study
+Study:
+  Exists.
+  Not found.[error]
+# Input Report date
+Report date:
+  On or after start date.
+  Before start date.[error]
+  Wrong format.[error]
+# Input Participant counts
+Participant counts:
+  Zero or more.
+  Negative.[error]
+# Input Serious events
+Serious events:
+  Same or less than all events.
+  More than all events.[error]
+# Input Recruitment
+Recruitment:
+  100 percent or more.
+  75 to 99 percent.
+  25 to 74 percent.
+  Under 25 percent.

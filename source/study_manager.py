@@ -280,6 +280,47 @@ class StudyManager:
             results.append(study)
         return results
 
-    # S9: return a summary report of a study
-    def study_summary_report(self, study_id, today):
-        pass
+    # S9: puts together a quick summary of how the study is going
+    def study_summary_report(self, study_id, today, enrolled, withdrawn,
+                             completed, adverse_events, serious_events):
+        study = self.find_study(study_id)
+        if study is None:
+            raise Exception("Study not found")
+        try:
+            report_date = datetime.strptime(today, "%Y-%m-%d")
+        except ValueError:
+            raise Exception("Date must be in the format YYYY-MM-DD")
+        start = datetime.strptime(study["start_date"], "%Y-%m-%d")
+        if report_date < start:
+            raise Exception("Report date cannot be before the start date")
+        if enrolled < 0 or withdrawn < 0 or completed < 0:
+            raise Exception("Participant counts cannot be negative")
+        if adverse_events < 0 or serious_events < 0:
+            raise Exception("Adverse event counts cannot be negative")
+        if serious_events > adverse_events:
+            raise Exception("Serious events cannot be more than all events")
+
+        # everyone who joined counts towards recruitment, even if they
+        # left or finished later on
+        recruited = enrolled + withdrawn + completed
+        percent = round(recruited * 100 / study["target_enrolment"], 1)
+        if percent >= 100:
+            label = "Target met"
+        elif percent >= 75:
+            label = "On track"
+        elif percent >= 25:
+            label = "Behind"
+        else:
+            label = "At risk"
+
+        return {
+            "title": study["title"],
+            "status": study["status"],
+            "enrolled": enrolled,
+            "withdrawn": withdrawn,
+            "completed": completed,
+            "adverse_events": adverse_events,
+            "serious_events": serious_events,
+            "recruitment_percent": percent,
+            "recruitment_label": label
+        }
