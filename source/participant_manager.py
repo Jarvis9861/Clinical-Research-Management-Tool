@@ -371,4 +371,38 @@ class ParticipantManager:
     # P9: Search participants by study, status or age.
     def search_participants(self, study_id, status, min_age, max_age,
                             today):
-        pass
+        if status is not None and status not in PARTICIPANT_STATUSES:
+            raise ValueError("Unknown participant status")
+        for limit in (min_age, max_age):
+            if limit is not None and (type(limit) is not int or not 0 <= limit <= 120):
+                raise ValueError("Age filters must be whole numbers from 0 to 120")
+        if min_age is not None and max_age is not None and min_age > max_age:
+            raise ValueError("Minimum age cannot exceed maximum age")
+
+        filter_age = min_age is not None or max_age is not None
+        if filter_age:
+            try:
+                current = date.fromisoformat(today)
+            except (TypeError, ValueError) as error:
+                raise ValueError("Search date must be a valid YYYY-MM-DD date") from error
+            if current.isoformat() != today:
+                raise ValueError("Search date must use YYYY-MM-DD")
+
+        matches = []
+        for person in self.participants:
+            if study_id is not None and person.get("study_id") != study_id:
+                continue
+            if status is not None and person["status"] != status:
+                continue
+            if filter_age:
+                birth = date.fromisoformat(person["date_of_birth"])
+                age = current.year - birth.year
+                if (current.month, current.day) < (birth.month, birth.day):
+                    age -= 1
+                if min_age is not None and age < min_age:
+                    continue
+                if max_age is not None and age > max_age:
+                    continue
+            matches.append(person["participant_id"])
+
+        return sorted(matches, key=lambda participant_id: int(participant_id[1:]))

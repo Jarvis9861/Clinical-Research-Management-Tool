@@ -206,6 +206,7 @@ def participants_menu():
         print ("6. Withdraw Participant")
         print ("7. Re-Consent Participant")
         print ("8. Generate Participant Code")
+        print ("9. Search Participants")
         print("0. Back\n")
         choice = input_number("please select an option")
         if choice ==0:
@@ -290,6 +291,27 @@ def participants_menu():
             except ValueError as error:
                 print(error)
             continue
+        if choice == 9:
+            study_id = input_text("Study ID (blank for any):").upper() or None
+            status = input_text("Status: Registered, Enrolled, Withdrawn or Completed "
+                                "(blank for any):").capitalize() or None
+            minimum = input_text("Minimum age (blank for any):")
+            maximum = input_text("Maximum age (blank for any):")
+            try:
+                min_age = int(minimum) if minimum else None
+                max_age = int(maximum) if maximum else None
+            except ValueError:
+                print("Age filters must be whole numbers from 0 to 120")
+                continue
+            try:
+                matches = participant_manager.search_participants(
+                    study_id, status, min_age, max_age, date.today().isoformat()
+                )
+                print(", ".join(matches) if matches else "No matching participants")
+            except ValueError as error:
+                print(error)
+            continue
+
         if choice !=1:
             print("enter a valid option")
             continue
