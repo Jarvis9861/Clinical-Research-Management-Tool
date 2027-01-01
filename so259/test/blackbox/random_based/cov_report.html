@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pynguin coverage report</title>
+  <style>
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #586e75; background-color: #073642; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #586e75; background-color: #073642; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #073642 }
+.highlight { background: #002b36; color: #839496 }
+.highlight .c { color: #586E75; font-style: italic } /* Comment */
+.highlight .err { color: #839496; background-color: #DC322F } /* Error */
+.highlight .esc { color: #839496 } /* Escape */
+.highlight .g { color: #839496 } /* Generic */
+.highlight .k { color: #859900 } /* Keyword */
+.highlight .l { color: #839496 } /* Literal */
+.highlight .n { color: #839496 } /* Name */
+.highlight .o { color: #586E75 } /* Operator */
+.highlight .x { color: #839496 } /* Other */
+.highlight .p { color: #839496 } /* Punctuation */
+.highlight .ch { color: #586E75; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #586E75; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #D33682 } /* Comment.Preproc */
+.highlight .cpf { color: #586E75 } /* Comment.PreprocFile */
+.highlight .c1 { color: #586E75; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #586E75; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #DC322F } /* Generic.Deleted */
+.highlight .ge { color: #839496; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #839496; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #DC322F } /* Generic.Error */
+.highlight .gh { color: #839496; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #859900 } /* Generic.Inserted */
+.highlight .go { color: #839496 } /* Generic.Output */
+.highlight .gp { color: #268BD2; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { color: #839496; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #839496; text-decoration: underline } /* Generic.Subheading */
+.highlight .gt { color: #268BD2 } /* Generic.Traceback */
+.highlight .kc { color: #2AA198 } /* Keyword.Constant */
+.highlight .kd { color: #2AA198 } /* Keyword.Declaration */
+.highlight .kn { color: #CB4B16 } /* Keyword.Namespace */
+.highlight .kp { color: #859900 } /* Keyword.Pseudo */
+.highlight .kr { color: #859900 } /* Keyword.Reserved */
+.highlight .kt { color: #B58900 } /* Keyword.Type */
+.highlight .ld { color: #839496 } /* Literal.Date */
+.highlight .m { color: #2AA198 } /* Literal.Number */
+.highlight .s { color: #2AA198 } /* Literal.String */
+.highlight .na { color: #839496 } /* Name.Attribute */
+.highlight .nb { color: #268BD2 } /* Name.Builtin */
+.highlight .nc { color: #268BD2 } /* Name.Class */
+.highlight .no { color: #268BD2 } /* Name.Constant */
+.highlight .nd { color: #268BD2 } /* Name.Decorator */
+.highlight .ni { color: #268BD2 } /* Name.Entity */
+.highlight .ne { color: #268BD2 } /* Name.Exception */
+.highlight .nf { color: #268BD2 } /* Name.Function */
+.highlight .nl { color: #268BD2 } /* Name.Label */
+.highlight .nn { color: #268BD2 } /* Name.Namespace */
+.highlight .nx { color: #839496 } /* Name.Other */
+.highlight .py { color: #839496 } /* Name.Property */
+.highlight .nt { color: #268BD2 } /* Name.Tag */
+.highlight .nv { color: #268BD2 } /* Name.Variable */
+.highlight .ow { color: #859900 } /* Operator.Word */
+.highlight .pm { color: #839496 } /* Punctuation.Marker */
+.highlight .w { color: #839496 } /* Text.Whitespace */
+.highlight .mb { color: #2AA198 } /* Literal.Number.Bin */
+.highlight .mf { color: #2AA198 } /* Literal.Number.Float */
+.highlight .mh { color: #2AA198 } /* Literal.Number.Hex */
+.highlight .mi { color: #2AA198 } /* Literal.Number.Integer */
+.highlight .mo { color: #2AA198 } /* Literal.Number.Oct */
+.highlight .sa { color: #2AA198 } /* Literal.String.Affix */
+.highlight .sb { color: #2AA198 } /* Literal.String.Backtick */
+.highlight .sc { color: #2AA198 } /* Literal.String.Char */
+.highlight .dl { color: #2AA198 } /* Literal.String.Delimiter */
+.highlight .sd { color: #586E75 } /* Literal.String.Doc */
+.highlight .s2 { color: #2AA198 } /* Literal.String.Double */
+.highlight .se { color: #2AA198 } /* Literal.String.Escape */
+.highlight .sh { color: #2AA198 } /* Literal.String.Heredoc */
+.highlight .si { color: #2AA198 } /* Literal.String.Interpol */
+.highlight .sx { color: #2AA198 } /* Literal.String.Other */
+.highlight .sr { color: #CB4B16 } /* Literal.String.Regex */
+.highlight .s1 { color: #2AA198 } /* Literal.String.Single */
+.highlight .ss { color: #2AA198 } /* Literal.String.Symbol */
+.highlight .bp { color: #268BD2 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #268BD2 } /* Name.Function.Magic */
+.highlight .vc { color: #268BD2 } /* Name.Variable.Class */
+.highlight .vg { color: #268BD2 } /* Name.Variable.Global */
+.highlight .vi { color: #268BD2 } /* Name.Variable.Instance */
+.highlight .vm { color: #268BD2 } /* Name.Variable.Magic */
+.highlight .il { color: #2AA198 } /* Literal.Number.Integer.Long */
+
+body{
+    color: #c9d1d9;
+    background: #0d1117;
+    font-family: monospace;
+    font-size: 16px;
+}
+
+td.lines span{
+    display: block;
+    padding-right: 8px;
+    line-height: 125%;
+}
+
+.notCovered{
+    border-right: 5px solid darkred;
+}
+.partiallyCovered{
+    border-right: 5px solid orangered;
+}
+.fullyCovered{
+    border-right: 5px solid darkgreen;
+}
+.notRelevant{
+    border-right: 5px solid transparent;
+}
+
+</style>
+</head>
+<body>
+<h1>Pynguin coverage report for module 'source.participant_manager'</h1>
+<p>Achieved 9.09% branch coverage:
+3/4 branchless code objects covered.
+29/348 branches covered.</p>
+<table>
+    <tbody>
+        <tr>
+            <td style="width: 40px; text-align: right;" class="lines">
+                <span class="fullyCovered" title="1/1 branchless code objects covered">1</span>
+                  <span class="notRelevant">2</span>
+                  <span class="notRelevant">3</span>
+                  <span class="notRelevant">4</span>
+                  <span class="notRelevant">5</span>
+                  <span class="notRelevant">6</span>
+                  <span class="notRelevant">7</span>
+                  <span class="notRelevant">8</span>
+                  <span class="notRelevant">9</span>
+                  <span class="fullyCovered" title="1/1 branchless code objects covered">10</span>
+                  <span class="fullyCovered" title="1/1 branchless code objects covered">11</span>
+                  <span class="notRelevant">12</span>
+                  <span class="notRelevant">13</span>
+                  <span class="notRelevant">14</span>
+                  <span class="notRelevant">15</span>
+                  <span class="notRelevant">16</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">17</span>
+                  <span class="notCovered" title="0/2 branches covered">18</span>
+                  <span class="notRelevant">19</span>
+                  <span class="notRelevant">20</span>
+                  <span class="notRelevant">21</span>
+                  <span class="notRelevant">22</span>
+                  <span class="notRelevant">23</span>
+                  <span class="notRelevant">24</span>
+                  <span class="notRelevant">25</span>
+                  <span class="partiallyCovered" title="3/4 branches covered">26</span>
+                  <span class="notRelevant">27</span>
+                  <span class="notRelevant">28</span>
+                  <span class="partiallyCovered" title="10/12 branches covered">29</span>
+                  <span class="notRelevant">30</span>
+                  <span class="notRelevant">31</span>
+                  <span class="notRelevant">32</span>
+                  <span class="notRelevant">33</span>
+                  <span class="notRelevant">34</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">35</span>
+                  <span class="notRelevant">36</span>
+                  <span class="notCovered" title="0/4 branches covered">37</span>
+                  <span class="notRelevant">38</span>
+                  <span class="notCovered" title="0/2 branches covered">39</span>
+                  <span class="notRelevant">40</span>
+                  <span class="notRelevant">41</span>
+                  <span class="notCovered" title="0/2 branches covered">42</span>
+                  <span class="notRelevant">43</span>
+                  <span class="notRelevant">44</span>
+                  <span class="notCovered" title="0/2 branches covered">45</span>
+                  <span class="notRelevant">46</span>
+                  <span class="notRelevant">47</span>
+                  <span class="notCovered" title="0/2 branches covered">48</span>
+                  <span class="notRelevant">49</span>
+                  <span class="notRelevant">50</span>
+                  <span class="notCovered" title="0/10 branches covered">51</span>
+                  <span class="notCovered" title="0/4 branches covered">52</span>
+                  <span class="notRelevant">53</span>
+                  <span class="notRelevant">54</span>
+                  <span class="notRelevant">55</span>
+                  <span class="notRelevant">56</span>
+                  <span class="notCovered" title="0/2 branches covered">57</span>
+                  <span class="notRelevant">58</span>
+                  <span class="notCovered" title="0/2 branches covered">59</span>
+                  <span class="notCovered" title="0/2 branches covered">60</span>
+                  <span class="notRelevant">61</span>
+                  <span class="notRelevant">62</span>
+                  <span class="notRelevant">63</span>
+                  <span class="notRelevant">64</span>
+                  <span class="notRelevant">65</span>
+                  <span class="notRelevant">66</span>
+                  <span class="notRelevant">67</span>
+                  <span class="notRelevant">68</span>
+                  <span class="notRelevant">69</span>
+                  <span class="notRelevant">70</span>
+                  <span class="notRelevant">71</span>
+                  <span class="notRelevant">72</span>
+                  <span class="notCovered" title="0/2 branches covered">73</span>
+                  <span class="notRelevant">74</span>
+                  <span class="notRelevant">75</span>
+                  <span class="notRelevant">76</span>
+                  <span class="notRelevant">77</span>
+                  <span class="notRelevant">78</span>
+                  <span class="notRelevant">79</span>
+                  <span class="notRelevant">80</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">81</span>
+                  <span class="notRelevant">82</span>
+                  <span class="notRelevant">83</span>
+                  <span class="notCovered" title="0/2 branches covered">84</span>
+                  <span class="notRelevant">85</span>
+                  <span class="notCovered" title="0/2 branches covered">86</span>
+                  <span class="notRelevant">87</span>
+                  <span class="notRelevant">88</span>
+                  <span class="notCovered" title="0/2 branches covered">89</span>
+                  <span class="notRelevant">90</span>
+                  <span class="notCovered" title="0/2 branches covered">91</span>
+                  <span class="notRelevant">92</span>
+                  <span class="notCovered" title="0/2 branches covered">93</span>
+                  <span class="notRelevant">94</span>
+                  <span class="notRelevant">95</span>
+                  <span class="notRelevant">96</span>
+                  <span class="notRelevant">97</span>
+                  <span class="notCovered" title="0/2 branches covered">98</span>
+                  <span class="notRelevant">99</span>
+                  <span class="notCovered" title="0/2 branches covered">100</span>
+                  <span class="notRelevant">101</span>
+                  <span class="notRelevant">102</span>
+                  <span class="notCovered" title="0/2 branches covered">103</span>
+                  <span class="notRelevant">104</span>
+                  <span class="notRelevant">105</span>
+                  <span class="notCovered" title="0/2 branches covered">106</span>
+                  <span class="notRelevant">107</span>
+                  <span class="notCovered" title="0/4 branches covered">108</span>
+                  <span class="notRelevant">109</span>
+                  <span class="notCovered" title="0/4 branches covered">110</span>
+                  <span class="notRelevant">111</span>
+                  <span class="notRelevant">112</span>
+                  <span class="notCovered" title="0/2 branches covered">113</span>
+                  <span class="notCovered" title="0/2 branches covered">114</span>
+                  <span class="notCovered" title="0/2 branches covered">115</span>
+                  <span class="notRelevant">116</span>
+                  <span class="notRelevant">117</span>
+                  <span class="notRelevant">118</span>
+                  <span class="notRelevant">119</span>
+                  <span class="notRelevant">120</span>
+                  <span class="notRelevant">121</span>
+                  <span class="notRelevant">122</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">123</span>
+                  <span class="notRelevant">124</span>
+                  <span class="notRelevant">125</span>
+                  <span class="notCovered" title="0/2 branches covered">126</span>
+                  <span class="notRelevant">127</span>
+                  <span class="notCovered" title="0/2 branches covered">128</span>
+                  <span class="notRelevant">129</span>
+                  <span class="notRelevant">130</span>
+                  <span class="notRelevant">131</span>
+                  <span class="notCovered" title="0/4 branches covered">132</span>
+                  <span class="notRelevant">133</span>
+                  <span class="notCovered" title="0/2 branches covered">134</span>
+                  <span class="notRelevant">135</span>
+                  <span class="notRelevant">136</span>
+                  <span class="notRelevant">137</span>
+                  <span class="notRelevant">138</span>
+                  <span class="notRelevant">139</span>
+                  <span class="notCovered" title="0/2 branches covered">140</span>
+                  <span class="notRelevant">141</span>
+                  <span class="notRelevant">142</span>
+                  <span class="notCovered" title="0/4 branches covered">143</span>
+                  <span class="notRelevant">144</span>
+                  <span class="notRelevant">145</span>
+                  <span class="notCovered" title="0/4 branches covered">146</span>
+                  <span class="notRelevant">147</span>
+                  <span class="notRelevant">148</span>
+                  <span class="notCovered" title="0/2 branches covered">149</span>
+                  <span class="notRelevant">150</span>
+                  <span class="notRelevant">151</span>
+                  <span class="notRelevant">152</span>
+                  <span class="notRelevant">153</span>
+                  <span class="notRelevant">154</span>
+                  <span class="notRelevant">155</span>
+                  <span class="notRelevant">156</span>
+                  <span class="notRelevant">157</span>
+                  <span class="notRelevant">158</span>
+                  <span class="notCovered" title="0/2 branches covered">159</span>
+                  <span class="notRelevant">160</span>
+                  <span class="notRelevant">161</span>
+                  <span class="notRelevant">162</span>
+                  <span class="notRelevant">163</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">164</span>
+                  <span class="notRelevant">165</span>
+                  <span class="notRelevant">166</span>
+                  <span class="notRelevant">167</span>
+                  <span class="notCovered" title="0/2 branches covered">168</span>
+                  <span class="notRelevant">169</span>
+                  <span class="notCovered" title="0/2 branches covered">170</span>
+                  <span class="notRelevant">171</span>
+                  <span class="notRelevant">172</span>
+                  <span class="notRelevant">173</span>
+                  <span class="notCovered" title="0/6 branches covered">174</span>
+                  <span class="notCovered" title="0/4 branches covered">175</span>
+                  <span class="notRelevant">176</span>
+                  <span class="notRelevant">177</span>
+                  <span class="notCovered" title="0/2 branches covered">178</span>
+                  <span class="notRelevant">179</span>
+                  <span class="notCovered" title="0/2 branches covered">180</span>
+                  <span class="notRelevant">181</span>
+                  <span class="notRelevant">182</span>
+                  <span class="notCovered" title="0/2 branches covered">183</span>
+                  <span class="notCovered" title="0/2 branches covered">184</span>
+                  <span class="notRelevant">185</span>
+                  <span class="notRelevant">186</span>
+                  <span class="notRelevant">187</span>
+                  <span class="notRelevant">188</span>
+                  <span class="notCovered" title="0/2 branches covered">189</span>
+                  <span class="notCovered" title="0/2 branches covered">190</span>
+                  <span class="notCovered" title="0/2 branches covered">191</span>
+                  <span class="notRelevant">192</span>
+                  <span class="notCovered" title="0/2 branches covered">193</span>
+                  <span class="notCovered" title="0/2 branches covered">194</span>
+                  <span class="notRelevant">195</span>
+                  <span class="notRelevant">196</span>
+                  <span class="notRelevant">197</span>
+                  <span class="notRelevant">198</span>
+                  <span class="notRelevant">199</span>
+                  <span class="notRelevant">200</span>
+                  <span class="notRelevant">201</span>
+                  <span class="notRelevant">202</span>
+                  <span class="notRelevant">203</span>
+                  <span class="notRelevant">204</span>
+                  <span class="notRelevant">205</span>
+                  <span class="notRelevant">206</span>
+                  <span class="notRelevant">207</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">208</span>
+                  <span class="notRelevant">209</span>
+                  <span class="notCovered" title="0/2 branches covered">210</span>
+                  <span class="notRelevant">211</span>
+                  <span class="notCovered" title="0/2 branches covered">212</span>
+                  <span class="notRelevant">213</span>
+                  <span class="notRelevant">214</span>
+                  <span class="notRelevant">215</span>
+                  <span class="notRelevant">216</span>
+                  <span class="notCovered" title="0/2 branches covered">217</span>
+                  <span class="notRelevant">218</span>
+                  <span class="notRelevant">219</span>
+                  <span class="notCovered" title="0/2 branches covered">220</span>
+                  <span class="notRelevant">221</span>
+                  <span class="notRelevant">222</span>
+                  <span class="notCovered" title="0/2 branches covered">223</span>
+                  <span class="notCovered" title="0/2 branches covered">224</span>
+                  <span class="notRelevant">225</span>
+                  <span class="notCovered" title="0/4 branches covered">226</span>
+                  <span class="notRelevant">227</span>
+                  <span class="notRelevant">228</span>
+                  <span class="notRelevant">229</span>
+                  <span class="notCovered" title="0/2 branches covered">230</span>
+                  <span class="notRelevant">231</span>
+                  <span class="notCovered" title="0/2 branches covered">232</span>
+                  <span class="notRelevant">233</span>
+                  <span class="notRelevant">234</span>
+                  <span class="notCovered" title="0/4 branches covered">235</span>
+                  <span class="notRelevant">236</span>
+                  <span class="notRelevant">237</span>
+                  <span class="notRelevant">238</span>
+                  <span class="notRelevant">239</span>
+                  <span class="notRelevant">240</span>
+                  <span class="notRelevant">241</span>
+                  <span class="notRelevant">242</span>
+                  <span class="notRelevant">243</span>
+                  <span class="notRelevant">244</span>
+                  <span class="notRelevant">245</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">246</span>
+                  <span class="notRelevant">247</span>
+                  <span class="notCovered" title="0/2 branches covered">248</span>
+                  <span class="notRelevant">249</span>
+                  <span class="notRelevant">250</span>
+                  <span class="notRelevant">251</span>
+                  <span class="notCovered" title="0/4 branches covered">252</span>
+                  <span class="notRelevant">253</span>
+                  <span class="notRelevant">254</span>
+                  <span class="notCovered" title="0/2 branches covered">255</span>
+                  <span class="notRelevant">256</span>
+                  <span class="notRelevant">257</span>
+                  <span class="notRelevant">258</span>
+                  <span class="notRelevant">259</span>
+                  <span class="notRelevant">260</span>
+                  <span class="notCovered" title="0/2 branches covered">261</span>
+                  <span class="notRelevant">262</span>
+                  <span class="notCovered" title="0/4 branches covered">263</span>
+                  <span class="notRelevant">264</span>
+                  <span class="notCovered" title="0/4 branches covered">265</span>
+                  <span class="notRelevant">266</span>
+                  <span class="notCovered" title="0/10 branches covered">267</span>
+                  <span class="notCovered" title="0/2 branches covered">268</span>
+                  <span class="notRelevant">269</span>
+                  <span class="notRelevant">270</span>
+                  <span class="notRelevant">271</span>
+                  <span class="notRelevant">272</span>
+                  <span class="notCovered" title="0/2 branches covered">273</span>
+                  <span class="notCovered" title="0/4 branches covered">274</span>
+                  <span class="notCovered" title="0/2 branches covered">275</span>
+                  <span class="notRelevant">276</span>
+                  <span class="notRelevant">277</span>
+                  <span class="notCovered" title="0/2 branches covered">278</span>
+                  <span class="notRelevant">279</span>
+                  <span class="notRelevant">280</span>
+                  <span class="notCovered" title="0/2 branches covered">281</span>
+                  <span class="notRelevant">282</span>
+                  <span class="notCovered" title="0/2 branches covered">283</span>
+                  <span class="notRelevant">284</span>
+                  <span class="notRelevant">285</span>
+                  <span class="notRelevant">286</span>
+                  <span class="notRelevant">287</span>
+                  <span class="notRelevant">288</span>
+                  <span class="notRelevant">289</span>
+                  <span class="notRelevant">290</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">291</span>
+                  <span class="notRelevant">292</span>
+                  <span class="notCovered" title="0/2 branches covered">293</span>
+                  <span class="notRelevant">294</span>
+                  <span class="notRelevant">295</span>
+                  <span class="notCovered" title="0/2 branches covered">296</span>
+                  <span class="notRelevant">297</span>
+                  <span class="notRelevant">298</span>
+                  <span class="notCovered" title="0/2 branches covered">299</span>
+                  <span class="notRelevant">300</span>
+                  <span class="notRelevant">301</span>
+                  <span class="notCovered" title="0/2 branches covered">302</span>
+                  <span class="notRelevant">303</span>
+                  <span class="notCovered" title="0/2 branches covered">304</span>
+                  <span class="notCovered" title="0/2 branches covered">305</span>
+                  <span class="notCovered" title="0/10 branches covered">306</span>
+                  <span class="notRelevant">307</span>
+                  <span class="notRelevant">308</span>
+                  <span class="notCovered" title="0/10 branches covered">309</span>
+                  <span class="notRelevant">310</span>
+                  <span class="notRelevant">311</span>
+                  <span class="notRelevant">312</span>
+                  <span class="notRelevant">313</span>
+                  <span class="notRelevant">314</span>
+                  <span class="notRelevant">315</span>
+                  <span class="notCovered" title="0/2 branches covered">316</span>
+                  <span class="notRelevant">317</span>
+                  <span class="notCovered" title="0/4 branches covered">318</span>
+                  <span class="notRelevant">319</span>
+                  <span class="notCovered" title="0/4 branches covered">320</span>
+                  <span class="notRelevant">321</span>
+                  <span class="notCovered" title="0/2 branches covered">322</span>
+                  <span class="notRelevant">323</span>
+                  <span class="notRelevant">324</span>
+                  <span class="notRelevant">325</span>
+                  <span class="notRelevant">326</span>
+                  <span class="notRelevant">327</span>
+                  <span class="notRelevant">328</span>
+                  <span class="notRelevant">329</span>
+                  <span class="notRelevant">330</span>
+                  <span class="notRelevant">331</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">332</span>
+                  <span class="notRelevant">333</span>
+                  <span class="notCovered" title="0/2 branches covered">334</span>
+                  <span class="notRelevant">335</span>
+                  <span class="notRelevant">336</span>
+                  <span class="notCovered" title="0/4 branches covered">337</span>
+                  <span class="notRelevant">338</span>
+                  <span class="notRelevant">339</span>
+                  <span class="notCovered" title="0/2 branches covered">340</span>
+                  <span class="notRelevant">341</span>
+                  <span class="notCovered" title="0/2 branches covered">342</span>
+                  <span class="notRelevant">343</span>
+                  <span class="notRelevant">344</span>
+                  <span class="notCovered" title="0/4 branches covered">345</span>
+                  <span class="notCovered" title="0/2 branches covered">346</span>
+                  <span class="notRelevant">347</span>
+                  <span class="notRelevant">348</span>
+                  <span class="notRelevant">349</span>
+                  <span class="notRelevant">350</span>
+                  <span class="notRelevant">351</span>
+                  <span class="notCovered" title="0/2 branches covered">352</span>
+                  <span class="notRelevant">353</span>
+                  <span class="notCovered" title="0/4 branches covered">354</span>
+                  <span class="notRelevant">355</span>
+                  <span class="notRelevant">356</span>
+                  <span class="notCovered" title="0/2 branches covered">357</span>
+                  <span class="notRelevant">358</span>
+                  <span class="notRelevant">359</span>
+                  <span class="notCovered" title="0/2 branches covered">360</span>
+                  <span class="notRelevant">361</span>
+                  <span class="notCovered" title="0/2 branches covered">362</span>
+                  <span class="notRelevant">363</span>
+                  <span class="notRelevant">364</span>
+                  <span class="notRelevant">365</span>
+                  <span class="notRelevant">366</span>
+                  <span class="notRelevant">367</span>
+                  <span class="notRelevant">368</span>
+                  <span class="notRelevant">369</span>
+                  <span class="notRelevant">370</span>
+                  <span class="notRelevant">371</span>
+                  <span class="notRelevant">372</span>
+                  <span class="notRelevant">373</span>
+                  <span class="partiallyCovered" title="3/4 branches covered">374</span>
+                  <span class="notRelevant">375</span>
+                  <span class="partiallyCovered" title="1/2 branches covered">376</span>
+                  <span class="partiallyCovered" title="3/8 branches covered">377</span>
+                  <span class="notRelevant">378</span>
+                  <span class="notCovered" title="0/6 branches covered">379</span>
+                  <span class="notRelevant">380</span>
+                  <span class="notRelevant">381</span>
+                  <span class="notCovered" title="0/2 branches covered">382</span>
+                  <span class="notCovered" title="0/2 branches covered">383</span>
+                  <span class="notRelevant">384</span>
+                  <span class="notRelevant">385</span>
+                  <span class="notCovered" title="0/2 branches covered">386</span>
+                  <span class="notRelevant">387</span>
+                  <span class="notCovered" title="0/2 branches covered">388</span>
+                  <span class="notRelevant">389</span>
+                  <span class="notRelevant">390</span>
+                  <span class="notRelevant">391</span>
+                  <span class="notCovered" title="0/2 branches covered">392</span>
+                  <span class="notCovered" title="0/4 branches covered">393</span>
+                  <span class="notRelevant">394</span>
+                  <span class="notCovered" title="0/4 branches covered">395</span>
+                  <span class="notRelevant">396</span>
+                  <span class="notCovered" title="0/2 branches covered">397</span>
+                  <span class="notRelevant">398</span>
+                  <span class="notRelevant">399</span>
+                  <span class="notCovered" title="0/2 branches covered">400</span>
+                  <span class="notRelevant">401</span>
+                  <span class="notCovered" title="0/4 branches covered">402</span>
+                  <span class="notRelevant">403</span>
+                  <span class="notCovered" title="0/4 branches covered">404</span>
+                  <span class="notRelevant">405</span>
+                  <span class="notRelevant">406</span>
+                  <span class="notRelevant">407</span>
+                  <span class="notCovered" title="0/1 branchless code objects covered">408</span>
+                  </td>
+            <td style="width: 100%;"><div class="highlight"><pre><span></span><span class="c1"># Participants module - Shiv Odedra (so259)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">calendar</span><span class="w"> </span><span class="kn">import</span> <span class="n">error</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="n">PARTICIPANT_STATUSES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Registered"</span><span class="p">,</span> <span class="s2">"Enrolled"</span><span class="p">,</span> <span class="s2">"Withdrawn"</span><span class="p">,</span> <span class="s2">"Completed"</span><span class="p">]</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ParticipantManager</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">study_manager</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">study_manager</span> <span class="o">=</span> <span class="n">study_manager</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">participants</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># returns tje participant with the given id or None if not found</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_participant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">participant</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">participants</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">participant</span><span class="p">[</span><span class="s2">"participant_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">participant_id</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">participant</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="c1"># The User Stories:</span>
+    <span class="c1"># P1: Register a new participant and return their id.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_participant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">date_of_birth</span><span class="p">,</span> <span class="n">sex</span><span class="p">,</span> <span class="n">conditions</span><span class="p">,</span>
+                             <span class="n">today</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"name of participant is required"</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">60</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">character</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="k">for</span> <span class="n">character</span> <span class="ow">in</span> <span class="n">name</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"name cant be longer than 60 characters and must have no digits"</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">birth</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">date_of_birth</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"dates must be valid in the format YYYY-MM-DD"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="n">birth</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">date_of_birth</span> <span class="ow">or</span> <span class="n">current</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">today</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">" dates must use YYYY-MM-DD"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">birth</span> <span class="o">&gt;</span> <span class="n">current</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">" birth date must be before current date"</span><span class="p">)</span>
+        <span class="n">age</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="n">birth</span><span class="o">.</span><span class="n">year</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">day</span><span class="p">)</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">birth</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">birth</span><span class="o">.</span><span class="n">day</span><span class="p">):</span>
+            <span class="n">age</span> <span class="o">-=</span> <span class="mi">1</span>
+
+        <span class="k">if</span> <span class="n">age</span> <span class="o">&gt;</span> <span class="mi">120</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Age cannot exceed 120 years"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">sex</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"M"</span><span class="p">,</span> <span class="s2">"F"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Sex must be M or F"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">conditions</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">item</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">conditions</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Provide a list of conditions or an empty list"</span><span class="p">)</span>
+
+        <span class="n">highest_id</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">participant</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">participants</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                    <span class="n">participant</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="o">==</span> <span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+                    <span class="ow">and</span> <span class="n">participant</span><span class="p">[</span><span class="s2">"date_of_birth"</span><span class="p">]</span> <span class="o">==</span> <span class="n">date_of_birth</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"A participant with this name and date of birth exists"</span><span class="p">)</span>
+
+            <span class="n">existing_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">participant</span><span class="p">[</span><span class="s2">"participant_id"</span><span class="p">][</span><span class="mi">1</span><span class="p">:])</span>
+            <span class="n">highest_id</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">highest_id</span><span class="p">,</span> <span class="n">existing_id</span><span class="p">)</span>
+
+        <span class="n">participant_id</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"P</span><span class="si">{</span><span class="n">highest_id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">participants</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"participant_id"</span><span class="p">:</span> <span class="n">participant_id</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="s2">"date_of_birth"</span><span class="p">:</span> <span class="n">date_of_birth</span><span class="p">,</span>
+            <span class="s2">"sex"</span><span class="p">:</span> <span class="n">sex</span><span class="p">,</span>
+            <span class="s2">"conditions"</span><span class="p">:</span> <span class="p">[</span><span class="n">item</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">conditions</span><span class="p">],</span>
+            <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Registered"</span><span class="p">,</span>
+        <span class="p">})</span>
+        <span class="k">return</span> <span class="n">participant_id</span>
+
+    <span class="c1"># P2: Check if a participant meets a study's eligibility criteria.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_eligibility</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+        <span class="n">participant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">participant</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="s2">"Participant not found"</span><span class="p">)</span>
+        <span class="n">study</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">study_manager</span><span class="o">.</span><span class="n">find_study</span><span class="p">(</span><span class="n">study_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">study</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="s2">"Study not found"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">study</span> <span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Recruiting"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="s2">"Study is not recruiting"</span><span class="p">)</span>
+        <span class="n">criteria</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"criteria"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">criteria</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Eligibility criteria have not been set"</span>
+        <span class="k">if</span> <span class="n">participant</span> <span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">==</span><span class="s2">"Withdrawn"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Participant has withdrawn"</span>
+        <span class="k">if</span> <span class="n">participant</span> <span class="p">[</span><span class="s2">"status"</span><span class="p">]</span><span class="o">==</span> <span class="s2">"Enrolled"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"Participant is already enrolled"</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"screening date must be a valid date in format (YYYY-MM-DD)"</span>
+        <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span><span class="n">today</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"screening date must be a valid date in format (YYYY-MM-DD)"</span>
+        <span class="n">birth</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">participant</span><span class="p">[</span><span class="s2">"date_of_birth"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">birth</span> <span class="o">&gt;</span> <span class="n">current</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"screening date preceeds birth date"</span>
+        <span class="n">age</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="n">birth</span><span class="o">.</span><span class="n">year</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">day</span><span class="p">)</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">birth</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">birth</span><span class="o">.</span><span class="n">day</span><span class="p">):</span>
+            <span class="n">age</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">criteria</span><span class="p">[</span><span class="s2">"min_age"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">age</span> <span class="o">&lt;=</span> <span class="n">criteria</span><span class="p">[</span><span class="s2">"max_age"</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="s2">"Age outside the eligible range"</span>
+        <span class="k">if</span> <span class="n">criteria</span> <span class="p">[</span><span class="s2">"sex"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Any"</span> <span class="ow">and</span> <span class="n">participant</span> <span class="p">[</span><span class="s2">"sex"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">criteria</span> <span class="p">[</span><span class="s2">"sex"</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="s2">"Sex does not match study criteria"</span>
+
+        <span class="n">exclusions</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">criteria</span><span class="p">[</span><span class="s2">"excluded_conditions"</span><span class="p">]}</span>
+        <span class="k">for</span> <span class="n">condition</span> <span class="ow">in</span> <span class="n">participant</span><span class="p">[</span><span class="s2">"conditions"</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="n">condition</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="ow">in</span> <span class="n">exclusions</span><span class="p">:</span>
+                <span class="k">return</span> <span class="sa">f</span><span class="s2">"Excluded condition: </span><span class="si">{</span><span class="n">condition</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="s2">"Eligible"</span>
+
+    <span class="c1"># P3: Record a participant's consent for a study.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">record_consent</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">version</span><span class="p">,</span>
+                       <span class="n">consent_date</span><span class="p">,</span> <span class="n">witness_name</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+        <span class="n">participant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">participant</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant not found"</span><span class="p">)</span>
+        <span class="n">study</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">study_manager</span><span class="o">.</span><span class="n">find_study</span><span class="p">(</span><span class="n">study_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">study</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Study not found"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">participant</span> <span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Withdrawn"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant has withdrawn"</span><span class="p">)</span>
+
+        <span class="n">current_version</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"consent_version"</span><span class="p">,</span> <span class="s2">"1.0"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">version</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">version</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Consent form version is required"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">version</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="n">current_version</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Consent form version does not match this study"</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">signed</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">consent_date</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dates musr use YYYY-MM-DD"</span><span class="p">)</span>
+        <span class="n">days_since_signing</span> <span class="o">=</span> <span class="p">(</span><span class="n">current</span> <span class="o">-</span> <span class="n">signed</span><span class="p">)</span><span class="o">.</span><span class="n">days</span>
+        <span class="k">if</span> <span class="n">days_since_signing</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">days_since_signing</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Consent form must be within the last 30 days"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">witness_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">witness_name</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Witness name is required"</span><span class="p">)</span>
+        <span class="n">witness</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">witness_name</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">witness</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="o">==</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">participant</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">())</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant cannot witness their own consent"</span><span class="p">)</span>
+
+        <span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"study_id"</span><span class="p">:</span> <span class="n">study_id</span><span class="p">,</span>
+            <span class="s2">"version"</span><span class="p">:</span> <span class="n">current_version</span><span class="p">,</span>
+            <span class="s2">"consent_date"</span><span class="p">:</span> <span class="n">consent_date</span><span class="p">,</span>
+            <span class="s2">"witness_name"</span><span class="p">:</span> <span class="n">witness</span><span class="p">,</span>
+        <span class="p">}</span>
+        <span class="n">history</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"consents"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="n">record</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">history</span><span class="p">:</span>
+            <span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+    <span class="c1"># P4: Enrol a participant in a study at a site.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enrol_participant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">site_name</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">check_eligibility</span><span class="p">(</span><span class="n">participant_id</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">today</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="s2">"Eligible"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+        <span class="n">participant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="n">study</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">study_manager</span><span class="o">.</span><span class="n">find_study</span><span class="p">(</span><span class="n">study_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant already has an enrolment record"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">today</span> <span class="o">&lt;</span> <span class="n">study</span><span class="p">[</span><span class="s2">"start_date"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Study has not started"</span><span class="p">)</span>
+
+        <span class="n">version</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"consent_version"</span><span class="p">,</span> <span class="s2">"1.0"</span><span class="p">)</span>
+        <span class="n">has_consent</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="n">consent</span><span class="p">[</span><span class="s2">"study_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">study_id</span>
+            <span class="ow">and</span> <span class="n">consent</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]</span> <span class="o">==</span> <span class="n">version</span>
+            <span class="ow">and</span> <span class="n">consent</span><span class="p">[</span><span class="s2">"consent_date"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">today</span>
+            <span class="k">for</span> <span class="n">consent</span> <span class="ow">in</span> <span class="n">participant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"consents"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">has_consent</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Current consent for this study is required"</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sites"</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">site</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="o">==</span> <span class="n">site_name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Site does not belong to this study"</span><span class="p">)</span>
+
+        <span class="n">enrolments</span> <span class="o">=</span> <span class="p">[</span><span class="n">person</span> <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">participants</span>
+                      <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">study_id</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">enrolments</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">study</span><span class="p">[</span><span class="s2">"target_enrolment"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Study recruitment target has been reached"</span><span class="p">)</span>
+        <span class="n">site_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="s2">"site_name"</span><span class="p">]</span> <span class="o">==</span> <span class="n">site</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="n">enrolments</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">site_count</span> <span class="o">&gt;=</span> <span class="n">site</span><span class="p">[</span><span class="s2">"capacity"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Site has reached capacity"</span><span class="p">)</span>
+
+        <span class="n">participant</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
+            <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Enrolled"</span><span class="p">,</span>
+            <span class="s2">"study_id"</span><span class="p">:</span> <span class="n">study_id</span><span class="p">,</span>
+            <span class="s2">"site_name"</span><span class="p">:</span> <span class="n">site</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span>
+            <span class="s2">"enrolment_date"</span><span class="p">:</span> <span class="n">today</span><span class="p">,</span>
+        <span class="p">})</span>
+        <span class="k">return</span> <span class="n">study_id</span>
+
+    <span class="c1"># P5: Randomise a participant to one of the study's arms.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">randomise_participant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">):</span>
+            <span class="n">participant</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">participant</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant not found"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">participant</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Enrolled"</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant must be enrolled"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">participant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"arm_name"</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant already has an arm allocation"</span><span class="p">)</span>
+
+            <span class="n">study_id</span> <span class="o">=</span> <span class="n">participant</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">)</span>
+            <span class="n">study</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">study_manager</span><span class="o">.</span><span class="n">find_study</span><span class="p">(</span><span class="n">study_id</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">study</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant's study not found"</span><span class="p">)</span>
+            <span class="n">arms</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"arms"</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">arms</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Study has no treatment arms"</span><span class="p">)</span>
+
+            <span class="n">counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">arm</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]:</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="n">arms</span><span class="p">}</span>
+            <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">participants</span><span class="p">:</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"arm_name"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">)</span> <span class="o">==</span> <span class="n">study_id</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">counts</span><span class="p">:</span>
+                    <span class="n">counts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="n">next_total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">total_ratio</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">arm</span><span class="p">[</span><span class="s2">"ratio"</span><span class="p">]</span> <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="n">arms</span><span class="p">)</span>
+            <span class="n">best_score</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">for</span> <span class="n">arm</span> <span class="ow">in</span> <span class="n">arms</span><span class="p">:</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">arm</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+                <span class="n">score</span> <span class="o">=</span> <span class="n">next_total</span> <span class="o">*</span> <span class="n">arm</span><span class="p">[</span><span class="s2">"ratio"</span><span class="p">]</span> <span class="o">-</span> <span class="n">counts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">*</span> <span class="n">total_ratio</span>
+                <span class="k">if</span> <span class="n">best_score</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">best_score</span><span class="p">:</span>
+                    <span class="n">best_score</span> <span class="o">=</span> <span class="n">score</span>
+                    <span class="n">selected_name</span> <span class="o">=</span> <span class="n">name</span>
+
+            <span class="n">participant</span><span class="p">[</span><span class="s2">"arm_name"</span><span class="p">]</span> <span class="o">=</span> <span class="n">selected_name</span>
+            <span class="k">return</span> <span class="n">selected_name</span>
+
+    <span class="c1"># P6: Withdraw a participant with a reason.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">withdraw_participant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="n">withdrawal_date</span><span class="p">,</span>
+                             <span class="n">keep_data</span><span class="p">,</span> <span class="n">today</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">visits</span><span class="p">,</span> <span class="n">adverse_events</span><span class="p">):</span>
+        <span class="n">person</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant not found"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Enrolled"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only enrolled participants can be withdrawn"</span><span class="p">)</span>
+        <span class="n">reasons</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"adverse event"</span><span class="p">,</span> <span class="s2">"participant choice"</span><span class="p">,</span> <span class="s2">"lost to follow-up"</span><span class="p">,</span>
+                   <span class="s2">"investigator decision"</span><span class="p">,</span> <span class="s2">"death"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">reason</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">reasons</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown withdrawal reason"</span><span class="p">)</span>
+        <span class="n">reason</span> <span class="o">=</span> <span class="n">reason</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">keep_data</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Choose whether to keep the participant's data"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">withdrawn</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">withdrawal_date</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+            <span class="n">enrolled</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="s2">"enrolment_date"</span><span class="p">])</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dates must be valid YYYY-MM-DD dates"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="n">withdrawn</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">withdrawal_date</span> <span class="ow">or</span> <span class="n">current</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">today</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dates must use YYYY-MM-DD"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">enrolled</span> <span class="o">&lt;=</span> <span class="n">withdrawn</span> <span class="o">&lt;=</span> <span class="n">current</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Withdrawal must be between enrolment and today"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">reason</span> <span class="o">==</span> <span class="s2">"adverse event"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span>
+                <span class="n">event</span><span class="p">[</span><span class="s2">"participant_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">participant_id</span> <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">adverse_events</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No adverse event reported for this participant"</span><span class="p">)</span>
+
+        <span class="n">to_cancel</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">visit</span> <span class="ow">in</span> <span class="n">visits</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">visit</span><span class="p">[</span><span class="s2">"participant_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">participant_id</span> <span class="ow">and</span> <span class="n">visit</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Scheduled"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">visit</span><span class="p">[</span><span class="s2">"scheduled_date"</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">withdrawn</span><span class="p">:</span>
+                    <span class="n">to_cancel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">visit</span><span class="p">)</span>
+
+        <span class="n">retain</span> <span class="o">=</span> <span class="n">keep_data</span> <span class="ow">or</span> <span class="n">reason</span> <span class="o">==</span> <span class="s2">"death"</span>
+        <span class="n">person</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">status</span><span class="o">=</span><span class="s2">"Withdrawn"</span><span class="p">,</span> <span class="n">withdrawal_date</span><span class="o">=</span><span class="n">withdrawal_date</span><span class="p">,</span>
+                      <span class="n">withdrawal_reason</span><span class="o">=</span><span class="n">reason</span><span class="p">,</span> <span class="n">keep_data</span><span class="o">=</span><span class="n">retain</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">retain</span><span class="p">:</span>
+            <span class="n">person</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Anonymised"</span>
+        <span class="k">for</span> <span class="n">visit</span> <span class="ow">in</span> <span class="n">to_cancel</span><span class="p">:</span>
+            <span class="n">visit</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Cancelled"</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">to_cancel</span><span class="p">)</span>
+
+    <span class="c1"># P7: Re-consent a participant to a new consent version.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reconsent_participant</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">new_version</span><span class="p">,</span>
+                              <span class="n">consent_date</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+        <span class="n">person</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant not found"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Enrolled"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only enrolled participants can re-consent"</span><span class="p">)</span>
+        <span class="n">study</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">study_manager</span><span class="o">.</span><span class="n">find_study</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">study</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Enrolled study not found"</span><span class="p">)</span>
+        <span class="n">version</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"consent_version"</span><span class="p">,</span> <span class="s2">"1.0"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">new_version</span> <span class="o">!=</span> <span class="n">version</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Use the current study form version"</span><span class="p">)</span>
+        <span class="n">updated_on</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"consent_updated_on"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">updated_on</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No form update recorded"</span><span class="p">)</span>
+        <span class="n">signings</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"consents"</span><span class="p">,</span> <span class="p">[])</span>
+                    <span class="k">if</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"study_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">study</span><span class="p">[</span><span class="s2">"study_id"</span><span class="p">]]</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]</span> <span class="o">==</span> <span class="n">version</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">signings</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant already signed the current version"</span><span class="p">)</span>
+        <span class="n">retired</span> <span class="o">=</span> <span class="n">study</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"retired_consent_versions"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">"version"</span><span class="p">]</span> <span class="ow">in</span> <span class="n">retired</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">signings</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"No consent to an earlier form for this study"</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">signed</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">consent_date</span><span class="p">)</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+            <span class="n">updated</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">updated_on</span><span class="p">)</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid re-consent date"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="n">signed</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">consent_date</span> <span class="ow">or</span> <span class="n">current</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">today</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dates must use YYYY-MM-DD"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">updated</span> <span class="o">&lt;=</span> <span class="n">signed</span> <span class="o">&lt;=</span> <span class="n">current</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Signing must be between the form update and today"</span><span class="p">)</span>
+        <span class="n">timing</span> <span class="o">=</span> <span class="s2">"Late"</span> <span class="k">if</span> <span class="p">(</span><span class="n">signed</span> <span class="o">-</span> <span class="n">updated</span><span class="p">)</span><span class="o">.</span><span class="n">days</span> <span class="o">&gt;</span> <span class="mi">14</span> <span class="k">else</span> <span class="s2">"On time"</span>
+        <span class="n">person</span><span class="p">[</span><span class="s2">"consents"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"study_id"</span><span class="p">:</span> <span class="n">study</span><span class="p">[</span><span class="s2">"study_id"</span><span class="p">],</span> <span class="s2">"version"</span><span class="p">:</span> <span class="n">version</span><span class="p">,</span>
+            <span class="s2">"consent_date"</span><span class="p">:</span> <span class="n">consent_date</span><span class="p">,</span> <span class="s2">"timeliness"</span><span class="p">:</span> <span class="n">timing</span><span class="p">,</span>
+        <span class="p">})</span>
+        <span class="k">return</span> <span class="n">timing</span>
+
+    <span class="c1"># P8: Generate a code for a participant.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">generate_participant_code</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">participant_id</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+        <span class="n">person</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find_participant</span><span class="p">(</span><span class="n">participant_id</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant not found"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"Enrolled"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only enrolled participants can be given a code"</span><span class="p">)</span>
+        <span class="n">site</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"site_name"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">site</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant must have a site"</span><span class="p">)</span>
+        <span class="n">study_id</span> <span class="o">=</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">study_id</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Participant must have a study ID"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"participant_code"</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">person</span><span class="p">[</span><span class="s2">"participant_code"</span><span class="p">]</span>
+
+        <span class="n">prefix</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">letter</span> <span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="n">site</span> <span class="k">if</span> <span class="n">letter</span><span class="o">.</span><span class="n">isalpha</span><span class="p">())[:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Site name must supply a three-letter prefix"</span><span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">issued</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+            <span class="n">birth</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="s2">"date_of_birth"</span><span class="p">])</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Dates must be valid YYYY-MM-DD dates"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">if</span> <span class="n">issued</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">today</span> <span class="ow">or</span> <span class="n">issued</span> <span class="o">&lt;</span> <span class="n">birth</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid date for issuing a participant code"</span><span class="p">)</span>
+        <span class="n">age</span> <span class="o">=</span> <span class="n">issued</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="n">birth</span><span class="o">.</span><span class="n">year</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">issued</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">issued</span><span class="o">.</span><span class="n">day</span><span class="p">)</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">birth</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">birth</span><span class="o">.</span><span class="n">day</span><span class="p">):</span>
+            <span class="n">age</span> <span class="o">-=</span> <span class="mi">1</span>
+
+        <span class="k">for</span> <span class="n">upper_age</span><span class="p">,</span> <span class="n">band</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">17</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">),</span> <span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">),</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">),</span>
+                                <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">),</span> <span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;=</span> <span class="n">upper_age</span><span class="p">:</span>
+                <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">band</span> <span class="o">=</span> <span class="s2">"F"</span>
+
+        <span class="n">code</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">study_id</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">participant_id</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">band</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">person</span><span class="p">[</span><span class="s2">"participant_code"</span><span class="p">]</span> <span class="o">=</span> <span class="n">code</span>
+        <span class="k">return</span> <span class="n">code</span>
+
+    <span class="c1"># P9: Search participants by study, status or age.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">search_participants</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">study_id</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="n">min_age</span><span class="p">,</span> <span class="n">max_age</span><span class="p">,</span>
+                            <span class="n">today</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">status</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PARTICIPANT_STATUSES</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown participant status"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">limit</span> <span class="ow">in</span> <span class="p">(</span><span class="n">min_age</span><span class="p">,</span> <span class="n">max_age</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">limit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">limit</span> <span class="o">&lt;=</span> <span class="mi">120</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Age filters must be whole numbers from 0 to 120"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">min_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">max_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">min_age</span> <span class="o">&gt;</span> <span class="n">max_age</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Minimum age cannot exceed maximum age"</span><span class="p">)</span>
+
+        <span class="n">filter_age</span> <span class="o">=</span> <span class="n">min_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">max_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">filter_age</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">current</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Search date must be a valid YYYY-MM-DD date"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+            <span class="k">if</span> <span class="n">current</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span> <span class="o">!=</span> <span class="n">today</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Search date must use YYYY-MM-DD"</span><span class="p">)</span>
+
+        <span class="n">matches</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">person</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">participants</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">study_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"study_id"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">study_id</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">status</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">person</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">status</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">filter_age</span><span class="p">:</span>
+                <span class="n">birth</span> <span class="o">=</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="s2">"date_of_birth"</span><span class="p">])</span>
+                <span class="n">age</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">year</span> <span class="o">-</span> <span class="n">birth</span><span class="o">.</span><span class="n">year</span>
+                <span class="k">if</span> <span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">day</span><span class="p">)</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">birth</span><span class="o">.</span><span class="n">month</span><span class="p">,</span> <span class="n">birth</span><span class="o">.</span><span class="n">day</span><span class="p">):</span>
+                    <span class="n">age</span> <span class="o">-=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">min_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="n">min_age</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="n">max_age</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">age</span> <span class="o">&gt;</span> <span class="n">max_age</span><span class="p">:</span>
+                    <span class="k">continue</span>
+            <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="s2">"participant_id"</span><span class="p">])</span>
+
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">matches</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">participant_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">participant_id</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))</span>
+</pre></div>
+</td>
+        </tr>
+    </tbody>
+</table>
+<footer>
+  <p>Created at 2027-01-01 12:36:45.682636</p>
+</footer>
+</body>
+</html>

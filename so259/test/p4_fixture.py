@@ -1,3 +1,4 @@
+#created fixture file so that i could create a sample study and participants so that i didnt have to repeat it for each test. only applies from user story p4 to p9. p1 to p3 are exempt from this.
 import unittest
 
 from copy import deepcopy
