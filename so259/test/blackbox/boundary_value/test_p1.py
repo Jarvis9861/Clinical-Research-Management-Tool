@@ -3,6 +3,7 @@ import unittest
 from source.participant_manager import ParticipantManager
 
 class RegistrationBoundaries(unittest.TestCase):
+    #test checks the name length, future birth dates and the oldest age that is allowed
     def test_name_and_birth_date_limits(self):
         cases = [
             ("A" * 59, "2000-01-01", True),
